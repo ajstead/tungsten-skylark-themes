@@ -1,0 +1,90 @@
+name: tungsten-ember
+description: Tungsten Ember — forge red, power (dark+light)
+colors:
+  banner_border: '#4C4642'
+  banner_title: '#FF7A4E'
+  banner_accent: '#FF7A4E'
+  banner_dim: '#96908B'
+  banner_text: '#F6EFE8'
+  ui_accent: '#FF7A4E'
+  ui_label: '#FFA277'
+  ui_ok: '#76BE51'
+  ui_error: '#E86577'
+  ui_warn: '#FF7A4E'
+  prompt: '#F6EFE8'
+  input_rule: '#4C4642'
+  response_border: '#FFA277'
+  session_label: '#FFA277'
+  session_border: '#5D5753'
+  status_bar_bg: '#191513'
+  voice_status_bg: '#191513'
+  selection_bg: '#7A523F'
+  completion_menu_bg: '#28221F'
+  completion_menu_current_bg: '#42312A'
+  completion_menu_meta_bg: '#28221F'
+  completion_menu_meta_current_bg: '#42312A'
+spinner:
+  waiting_faces:
+  - (•)
+  - (◇)
+  - (•)
+  thinking_faces:
+  - (◆)
+  - (◈)
+  - (♦)
+  thinking_verbs:
+  - raking the coals
+  - kindling the fire
+  - banking the embers
+  - tempering steel
+  - raising heat
+  wings:
+  - - «
+    - »
+  - - ‹
+    - ›
+branding:
+  agent_name: Tungsten Ember
+  welcome: Welcome to Tungsten Ember — type your message or /help for commands.
+  goodbye: Signed off. ◆
+  response_label: ◆ Ember
+  prompt_symbol: ◆
+  help_header: (◆) Available Commands
+tool_prefix: ❘
+banner_logo: '[bold #FF7A4E]TUNGSTEN EMBER[/]
+
+  '
+customCSS: '/* Tungsten Ember — dark */
+
+  ::selection { background: rgba(255, 162, 119, 0.30); }
+
+  ::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+
+  ::-webkit-scrollbar-thumb:hover { background: #FF7A4E; }
+
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  '
+light_colors:
+  banner_border: '#BEB9B4'
+  banner_title: '#BB4725'
+  banner_accent: '#E4562D'
+  banner_dim: '#706C68'
+  banner_text: '#3A332F'
+  ui_accent: '#BB4725'
+  ui_label: '#BB4725'
+  ui_ok: '#47782B'
+  ui_error: '#BC4251'
+  ui_warn: '#BB4725'
+  prompt: '#3A332F'
+  input_rule: '#BEB9B4'
+  response_border: '#CD704C'
+  session_label: '#BB4725'
+  session_border: '#A29C98'
+  status_bar_bg: '#FFFAF2'
+  voice_status_bg: '#FFFAF2'
+  selection_bg: '#FAC9B4'
+  completion_menu_bg: '#FBF6EF'
+  completion_menu_current_bg: '#FDC0A6'
+  completion_menu_meta_bg: '#FBF6EF'
+  completion_menu_meta_current_bg: '#FDC0A6'

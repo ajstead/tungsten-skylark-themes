@@ -1,0 +1,90 @@
+name: tungsten-rose
+description: Tungsten Rose — the human side of the metal (dark+light)
+colors:
+  banner_border: '#4D4848'
+  banner_title: '#E86577'
+  banner_accent: '#E86577'
+  banner_dim: '#979291'
+  banner_text: '#F6F0EF'
+  ui_accent: '#E86577'
+  ui_label: '#F2939F'
+  ui_ok: '#76BE51'
+  ui_error: '#E86577'
+  ui_warn: '#FF7A4E'
+  prompt: '#F6F0EF'
+  input_rule: '#4D4848'
+  response_border: '#F2939F'
+  session_label: '#F2939F'
+  session_border: '#5E5959'
+  status_bar_bg: '#1A1616'
+  voice_status_bg: '#1A1616'
+  selection_bg: '#764D52'
+  completion_menu_bg: '#292424'
+  completion_menu_current_bg: '#413133'
+  completion_menu_meta_bg: '#292424'
+  completion_menu_meta_current_bg: '#413133'
+spinner:
+  waiting_faces:
+  - (◡)
+  - (✧)
+  - (◡)
+  thinking_faces:
+  - (❁)
+  - (✿)
+  - (♥)
+  thinking_verbs:
+  - opening petals
+  - blushing copper
+  - tending the bloom
+  - warming the room
+  - smoothing the seams
+  wings:
+  - - «
+    - »
+  - - ‹
+    - ›
+branding:
+  agent_name: Tungsten Rose
+  welcome: Welcome to Tungsten Rose — type your message or /help for commands.
+  goodbye: Signed off. ❁
+  response_label: ❁ Rose
+  prompt_symbol: ❁
+  help_header: (❁) Available Commands
+tool_prefix: ❘
+banner_logo: '[bold #E86577]TUNGSTEN ROSE[/]
+
+  '
+customCSS: '/* Tungsten Rose — dark */
+
+  ::selection { background: rgba(242, 147, 159, 0.30); }
+
+  ::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+
+  ::-webkit-scrollbar-thumb:hover { background: #E86577; }
+
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  '
+light_colors:
+  banner_border: '#BEB7B6'
+  banner_title: '#BB4151'
+  banner_accent: '#CC4758'
+  banner_dim: '#716A69'
+  banner_text: '#3C3130'
+  ui_accent: '#BB4151'
+  ui_label: '#BB4151'
+  ui_ok: '#46772B'
+  ui_error: '#BB4151'
+  ui_warn: '#B94625'
+  prompt: '#3C3130'
+  input_rule: '#BEB7B6'
+  response_border: '#C2717A'
+  session_label: '#BB4151'
+  session_border: '#A29A99'
+  status_bar_bg: '#FDF8F7'
+  voice_status_bg: '#FDF8F7'
+  selection_bg: '#F3C8CC'
+  completion_menu_bg: '#F9F4F3'
+  completion_menu_current_bg: '#F4C0C5'
+  completion_menu_meta_bg: '#F9F4F3'
+  completion_menu_meta_current_bg: '#F4C0C5'

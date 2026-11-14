@@ -1,0 +1,90 @@
+name: skylark-dawn
+description: Skylark Dawn — first light, distinctive (dark+light)
+colors:
+  banner_border: '#464B55'
+  banner_title: '#FF8F68'
+  banner_accent: '#FF8F68'
+  banner_dim: '#8F949C'
+  banner_text: '#EDF1F7'
+  ui_accent: '#FF8F68'
+  ui_label: '#FFB695'
+  ui_ok: '#76BE51'
+  ui_error: '#E86577'
+  ui_warn: '#FF7A4E'
+  prompt: '#EDF1F7'
+  input_rule: '#464B55'
+  response_border: '#FFB695'
+  session_label: '#FFB695'
+  session_border: '#575C65'
+  status_bar_bg: '#151A21'
+  voice_status_bg: '#151A21'
+  selection_bg: '#775D56'
+  completion_menu_bg: '#222834'
+  completion_menu_current_bg: '#3D3940'
+  completion_menu_meta_bg: '#222834'
+  completion_menu_meta_current_bg: '#3D3940'
+spinner:
+  waiting_faces:
+  - (✧)
+  - (☼)
+  - (✧)
+  thinking_faces:
+  - (☄)
+  - (✶)
+  - (☀)
+  thinking_verbs:
+  - catching first light
+  - waking the fells
+  - pouring the morning
+  - greeting the chorus
+  - opening the curtains
+  wings:
+  - - «
+    - »
+  - - ‹
+    - ›
+branding:
+  agent_name: Skylark Dawn
+  welcome: Welcome to Skylark Dawn — type your message or /help for commands.
+  goodbye: Signed off. ☼
+  response_label: ☼ Dawn
+  prompt_symbol: ☼
+  help_header: (☼) Available Commands
+tool_prefix: ❘
+banner_logo: '[bold #FF8F68]SKYLARK DAWN[/]
+
+  '
+customCSS: '/* Skylark Dawn — dark */
+
+  ::selection { background: rgba(255, 182, 149, 0.30); }
+
+  ::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+
+  ::-webkit-scrollbar-thumb:hover { background: #FF8F68; }
+
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  '
+light_colors:
+  banner_border: '#B3B8BF'
+  banner_title: '#AD4E34'
+  banner_accent: '#DC6442'
+  banner_dim: '#686C74'
+  banner_text: '#2D3340'
+  ui_accent: '#AD4E34'
+  ui_label: '#AD4E34'
+  ui_ok: '#46772B'
+  ui_error: '#BA4150'
+  ui_warn: '#B94625'
+  prompt: '#2D3340'
+  input_rule: '#B3B8BF'
+  response_border: '#B47961'
+  session_label: '#AD4E34'
+  session_border: '#979CA4'
+  status_bar_bg: '#F8FAFD'
+  voice_status_bg: '#F8FAFD'
+  selection_bg: '#F2D4CA'
+  completion_menu_bg: '#F2F5F9'
+  completion_menu_current_bg: '#F6CEC0'
+  completion_menu_meta_bg: '#F2F5F9'
+  completion_menu_meta_current_bg: '#F6CEC0'

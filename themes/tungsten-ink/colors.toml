@@ -1,0 +1,124 @@
+# Tungsten Ink — permanent collection theme, DUAL-mode palette.
+# Pure tungsten, calm. Source of truth: themes/tokens.json (DTCG)
+# derived with the ratified recipes (semantics anchored to
+# meadow/rose/ember, selection = accentSoft 40% over bg).
+
+# GUI accents for the Desktop app (ignored by CLI/TUI)
+customCSS = """
+/* Tungsten Ink — dark */
+::selection { background: rgba(214, 216, 220, 0.30); }
+::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #B5B8BE; }
+::-webkit-scrollbar-track { background: transparent; }
+"""
+
+tool_prefix = "❘"
+
+banner_logo = """
+[bold #B5B8BE]TUNGSTEN INK[/]
+"""
+
+[backgrounds]
+terminal = "#1D1E20"
+status = "#161618"
+completion = "#232427"
+
+[colors]
+banner_border = "#464749"
+banner_title = "#B5B8BE"
+banner_accent = "#B5B8BE"
+banner_dim = "#8F8F90"
+banner_text = "#ECECEC"
+ui_accent = "#B5B8BE"
+ui_label = "#D6D8DC"
+ui_ok = "#76BE51"
+ui_error = "#E86577"
+ui_warn = "#FF7A4E"
+prompt = "#ECECEC"
+input_rule = "#464749"
+response_border = "#D6D8DC"
+session_label = "#D6D8DC"
+session_border = "#575859"
+status_bar_bg = "#161618"
+voice_status_bg = "#161618"
+selection_bg = "#67686B"
+completion_menu_bg = "#232427"
+completion_menu_current_bg = "#383A3D"
+completion_menu_meta_bg = "#232427"
+completion_menu_meta_current_bg = "#383A3D"
+
+[spinner]
+waiting_faces = ["(\u2014)", "(\u25cb)", "(\u2014)"]
+thinking_faces = ["(\u25ae)", "(\u25cf)", "(\u25a0)"]
+thinking_verbs = [
+  "levelling graphite",
+  "settling into calm",
+  "drawing clean lines",
+  "weighting the page",
+  "still air",
+]
+wings = [["«", "»"], ["‹", "›"]]
+
+[branding]
+agent_name = "Tungsten Ink"
+welcome = "Welcome to Tungsten Ink — type your message or /help for commands."
+goodbye = "Signed off. ▮"
+response_label = "▮ Ink"
+prompt_symbol = "▮"
+help_header = "(▮) Available Commands"
+
+[contrast]
+banner_text = ["banner_text", "terminal", "text"]
+banner_title = ["banner_title", "terminal", "text"]
+banner_accent = ["banner_accent", "terminal", "accent"]
+banner_dim = ["banner_dim", "terminal", "text"]
+ui_accent = ["ui_accent", "terminal", "accent"]
+ui_label = ["ui_label", "terminal", "accent"]
+ui_ok = ["ui_ok", "terminal", "text"]
+ui_error = ["ui_error", "terminal", "text"]
+ui_warn = ["ui_warn", "terminal", "text"]
+prompt = ["prompt", "terminal", "text"]
+session_label = ["session_label", "terminal", "accent"]
+
+# ── Light polarity overlay ────────────────────────────────────────────────
+[light.backgrounds]
+terminal = "#F4F4F3"
+status = "#FCFCFC"
+completion = "#F8F8F7"
+
+[light.colors]
+banner_border = "#B9B9B8"
+banner_title = "#6B6E75"
+banner_accent = "#6B6E75"
+banner_dim = "#6E6E6D"
+banner_text = "#2F2F2E"
+ui_accent = "#6B6E75"
+ui_label = "#6B6E75"
+ui_ok = "#48792C"
+ui_error = "#BE4252"
+ui_warn = "#BC4725"
+prompt = "#2F2F2E"
+input_rule = "#B9B9B8"
+response_border = "#888A90"
+session_label = "#6B6E75"
+session_border = "#9B9B9A"
+status_bar_bg = "#FCFCFC"
+voice_status_bg = "#FCFCFC"
+selection_bg = "#D0D1D3"
+completion_menu_bg = "#F8F8F7"
+completion_menu_current_bg = "#C9CACD"
+completion_menu_meta_bg = "#F8F8F7"
+completion_menu_meta_current_bg = "#C9CACD"
+
+[light.contrast]
+banner_text = ["banner_text", "terminal", "text"]
+banner_title = ["banner_title", "terminal", "text"]
+banner_accent = ["banner_accent", "terminal", "accent"]
+banner_dim = ["banner_dim", "terminal", "text"]
+ui_accent = ["ui_accent", "terminal", "text"]
+ui_label = ["ui_label", "terminal", "text"]
+ui_ok = ["ui_ok", "terminal", "text"]
+ui_error = ["ui_error", "terminal", "text"]
+ui_warn = ["ui_warn", "terminal", "text"]
+prompt = ["prompt", "terminal", "text"]
+session_label = ["session_label", "terminal", "text"]

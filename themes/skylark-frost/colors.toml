@@ -1,0 +1,124 @@
+# Skylark Frost — permanent collection theme, DUAL-mode palette.
+# Winter on the fells, focus. Source of truth: themes/tokens.json (DTCG)
+# derived with the ratified recipes (semantics anchored to
+# meadow/rose/ember, selection = accentSoft 40% over bg).
+
+# GUI accents for the Desktop app (ignored by CLI/TUI)
+customCSS = """
+/* Skylark Frost — dark */
+::selection { background: rgba(143, 198, 236, 0.30); }
+::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #5AA5DE; }
+::-webkit-scrollbar-track { background: transparent; }
+"""
+
+tool_prefix = "❘"
+
+banner_logo = """
+[bold #5AA5DE]SKYLARK FROST[/]
+"""
+
+[backgrounds]
+terminal = "#1B2127"
+status = "#14191D"
+completion = "#20272E"
+
+[colors]
+banner_border = "#444A50"
+banner_title = "#5AA5DE"
+banner_accent = "#5AA5DE"
+banner_dim = "#8C9297"
+banner_text = "#E8EEF3"
+ui_accent = "#5AA5DE"
+ui_label = "#8FC6EC"
+ui_ok = "#76BE51"
+ui_error = "#E86577"
+ui_warn = "#FF7A4E"
+prompt = "#E8EEF3"
+input_rule = "#444A50"
+response_border = "#8FC6EC"
+session_label = "#8FC6EC"
+session_border = "#545A60"
+status_bar_bg = "#14191D"
+voice_status_bg = "#14191D"
+selection_bg = "#496376"
+completion_menu_bg = "#20272E"
+completion_menu_current_bg = "#2D3A45"
+completion_menu_meta_bg = "#20272E"
+completion_menu_meta_current_bg = "#2D3A45"
+
+[spinner]
+waiting_faces = ["(\u2744)", "(\u2727)", "(\u2744)"]
+thinking_faces = ["(\u2745)", "(\u273b)", "(\u2746)"]
+thinking_verbs = [
+  "glinting ice",
+  "reading the wind",
+  "holding the crisp air",
+  "settling snow",
+  "tracing frost ferns",
+]
+wings = [["«", "»"], ["‹", "›"]]
+
+[branding]
+agent_name = "Skylark Frost"
+welcome = "Welcome to Skylark Frost — type your message or /help for commands."
+goodbye = "Signed off. ❄"
+response_label = "❄ Frost"
+prompt_symbol = "❄"
+help_header = "(❄) Available Commands"
+
+[contrast]
+banner_text = ["banner_text", "terminal", "text"]
+banner_title = ["banner_title", "terminal", "text"]
+banner_accent = ["banner_accent", "terminal", "accent"]
+banner_dim = ["banner_dim", "terminal", "text"]
+ui_accent = ["ui_accent", "terminal", "accent"]
+ui_label = ["ui_label", "terminal", "accent"]
+ui_ok = ["ui_ok", "terminal", "text"]
+ui_error = ["ui_error", "terminal", "text"]
+ui_warn = ["ui_warn", "terminal", "text"]
+prompt = ["prompt", "terminal", "text"]
+session_label = ["session_label", "terminal", "accent"]
+
+# ── Light polarity overlay ────────────────────────────────────────────────
+[light.backgrounds]
+terminal = "#EFF3F6"
+status = "#F9FBFD"
+completion = "#F4F7F9"
+
+[light.colors]
+banner_border = "#B4B9BD"
+banner_title = "#3271A0"
+banner_accent = "#3F8EC9"
+banner_dim = "#696D72"
+banner_text = "#2A3138"
+ui_accent = "#3271A0"
+ui_label = "#3271A0"
+ui_ok = "#47782B"
+ui_error = "#BC4251"
+ui_warn = "#BB4725"
+prompt = "#2A3138"
+input_rule = "#B4B9BD"
+response_border = "#618EAD"
+session_label = "#3271A0"
+session_border = "#969CA0"
+status_bar_bg = "#F9FBFD"
+voice_status_bg = "#F9FBFD"
+selection_bg = "#C1DBEC"
+completion_menu_bg = "#F4F7F9"
+completion_menu_current_bg = "#B8D6EC"
+completion_menu_meta_bg = "#F4F7F9"
+completion_menu_meta_current_bg = "#B8D6EC"
+
+[light.contrast]
+banner_text = ["banner_text", "terminal", "text"]
+banner_title = ["banner_title", "terminal", "text"]
+banner_accent = ["banner_accent", "terminal", "accent"]
+banner_dim = ["banner_dim", "terminal", "text"]
+ui_accent = ["ui_accent", "terminal", "text"]
+ui_label = ["ui_label", "terminal", "text"]
+ui_ok = ["ui_ok", "terminal", "text"]
+ui_error = ["ui_error", "terminal", "text"]
+ui_warn = ["ui_warn", "terminal", "text"]
+prompt = ["prompt", "terminal", "text"]
+session_label = ["session_label", "terminal", "text"]

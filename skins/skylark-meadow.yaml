@@ -1,0 +1,90 @@
+name: skylark-meadow
+description: Skylark Meadow — grassland, daylight (dark+light)
+colors:
+  banner_border: '#494D45'
+  banner_title: '#76BE51'
+  banner_accent: '#76BE51'
+  banner_dim: '#91958C'
+  banner_text: '#EFF3E7'
+  ui_accent: '#76BE51'
+  ui_label: '#A3D67E'
+  ui_ok: '#76BE51'
+  ui_error: '#E86577'
+  ui_warn: '#FF7A4E'
+  prompt: '#EFF3E7'
+  input_rule: '#494D45'
+  response_border: '#A3D67E'
+  session_label: '#A3D67E'
+  session_border: '#595D55'
+  status_bar_bg: '#171A15'
+  voice_status_bg: '#171A15'
+  selection_bg: '#546B43'
+  completion_menu_bg: '#242921'
+  completion_menu_current_bg: '#333E2C'
+  completion_menu_meta_bg: '#242921'
+  completion_menu_meta_current_bg: '#333E2C'
+spinner:
+  waiting_faces:
+  - (✿)
+  - (◌)
+  - (✿)
+  thinking_faces:
+  - (❀)
+  - (✽)
+  - (⁂)
+  thinking_verbs:
+  - walking the grassland
+  - following the bees
+  - sun on the clover
+  - gathering seed
+  - riding the breeze
+  wings:
+  - - «
+    - »
+  - - ‹
+    - ›
+branding:
+  agent_name: Skylark Meadow
+  welcome: Welcome to Skylark Meadow — type your message or /help for commands.
+  goodbye: Signed off. ✿
+  response_label: ✿ Meadow
+  prompt_symbol: ✿
+  help_header: (✿) Available Commands
+tool_prefix: ❘
+banner_logo: '[bold #76BE51]SKYLARK MEADOW[/]
+
+  '
+customCSS: '/* Skylark Meadow — dark */
+
+  ::selection { background: rgba(163, 214, 126, 0.30); }
+
+  ::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+
+  ::-webkit-scrollbar-thumb:hover { background: #76BE51; }
+
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  '
+light_colors:
+  banner_border: '#B8BBB3'
+  banner_title: '#47782B'
+  banner_accent: '#5C9C38'
+  banner_dim: '#6B6E67'
+  banner_text: '#32372D'
+  ui_accent: '#47782B'
+  ui_label: '#47782B'
+  ui_ok: '#47782B'
+  ui_error: '#BD4252'
+  ui_warn: '#BC4725'
+  prompt: '#32372D'
+  input_rule: '#B8BBB3'
+  response_border: '#6F944E'
+  session_label: '#47782B'
+  session_border: '#9B9F96'
+  status_bar_bg: '#FBFDF7'
+  voice_status_bg: '#FBFDF7'
+  selection_bg: '#CCE1B7'
+  completion_menu_bg: '#F6F8F1'
+  completion_menu_current_bg: '#C5DEAC'
+  completion_menu_meta_bg: '#F6F8F1'
+  completion_menu_meta_current_bg: '#C5DEAC'

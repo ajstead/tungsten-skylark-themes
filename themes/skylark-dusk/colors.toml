@@ -1,0 +1,124 @@
+# Skylark Dusk — permanent collection theme, DUAL-mode palette.
+# The descent, nocturnal. Source of truth: themes/tokens.json (DTCG)
+# derived with the ratified recipes (semantics anchored to
+# meadow/rose/ember, selection = accentSoft 40% over bg).
+
+# GUI accents for the Desktop app (ignored by CLI/TUI)
+customCSS = """
+/* Skylark Dusk — dark */
+::selection { background: rgba(190, 147, 230, 0.30); }
+::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #9C6BD8; }
+::-webkit-scrollbar-track { background: transparent; }
+"""
+
+tool_prefix = "❘"
+
+banner_logo = """
+[bold #9C6BD8]SKYLARK DUSK[/]
+"""
+
+[backgrounds]
+terminal = "#201D27"
+status = "#18161D"
+completion = "#26222E"
+
+[colors]
+banner_border = "#494650"
+banner_title = "#A071DA"
+banner_accent = "#9C6BD8"
+banner_dim = "#928E98"
+banner_text = "#EFEBF5"
+ui_accent = "#A071DA"
+ui_label = "#BE93E6"
+ui_ok = "#76BE51"
+ui_error = "#E86577"
+ui_warn = "#FF7A4E"
+prompt = "#EFEBF5"
+input_rule = "#494650"
+response_border = "#BE93E6"
+session_label = "#BE93E6"
+session_border = "#5A5761"
+status_bar_bg = "#18161D"
+voice_status_bg = "#18161D"
+selection_bg = "#5F4C73"
+completion_menu_bg = "#26222E"
+completion_menu_current_bg = "#383044"
+completion_menu_meta_bg = "#26222E"
+completion_menu_meta_current_bg = "#383044"
+
+[spinner]
+waiting_faces = ["(\u263e)", "(\u2022)", "(\u263e)"]
+thinking_faces = ["(\u2726)", "(\u263d)", "(\u2605)"]
+thinking_verbs = [
+  "descending the evening",
+  "reading twilight",
+  "settling at dusk",
+  "catching last light",
+  "gliding on cool air",
+]
+wings = [["«", "»"], ["‹", "›"]]
+
+[branding]
+agent_name = "Skylark Dusk"
+welcome = "Welcome to Skylark Dusk — type your message or /help for commands."
+goodbye = "Signed off. ☾"
+response_label = "☾ Dusk"
+prompt_symbol = "☾"
+help_header = "(☾) Available Commands"
+
+[contrast]
+banner_text = ["banner_text", "terminal", "text"]
+banner_title = ["banner_title", "terminal", "text"]
+banner_accent = ["banner_accent", "terminal", "accent"]
+banner_dim = ["banner_dim", "terminal", "text"]
+ui_accent = ["ui_accent", "terminal", "accent"]
+ui_label = ["ui_label", "terminal", "accent"]
+ui_ok = ["ui_ok", "terminal", "text"]
+ui_error = ["ui_error", "terminal", "text"]
+ui_warn = ["ui_warn", "terminal", "text"]
+prompt = ["prompt", "terminal", "text"]
+session_label = ["session_label", "terminal", "accent"]
+
+# ── Light polarity overlay ────────────────────────────────────────────────
+[light.backgrounds]
+terminal = "#F1EFF5"
+status = "#FBF9FD"
+completion = "#F6F4F9"
+
+[light.colors]
+banner_border = "#B8B6BF"
+banner_title = "#8552C0"
+banner_accent = "#8A55C8"
+banner_dim = "#6C6A73"
+banner_text = "#343040"
+ui_accent = "#8552C0"
+ui_label = "#8552C0"
+ui_ok = "#46762A"
+ui_error = "#B94150"
+ui_warn = "#B84524"
+prompt = "#343040"
+input_rule = "#B8B6BF"
+response_border = "#9D78C2"
+session_label = "#8552C0"
+session_border = "#9C99A4"
+status_bar_bg = "#FBF9FD"
+voice_status_bg = "#FBF9FD"
+selection_bg = "#D9C6EC"
+completion_menu_bg = "#F6F4F9"
+completion_menu_current_bg = "#D5BEEC"
+completion_menu_meta_bg = "#F6F4F9"
+completion_menu_meta_current_bg = "#D5BEEC"
+
+[light.contrast]
+banner_text = ["banner_text", "terminal", "text"]
+banner_title = ["banner_title", "terminal", "text"]
+banner_accent = ["banner_accent", "terminal", "accent"]
+banner_dim = ["banner_dim", "terminal", "text"]
+ui_accent = ["ui_accent", "terminal", "text"]
+ui_label = ["ui_label", "terminal", "text"]
+ui_ok = ["ui_ok", "terminal", "text"]
+ui_error = ["ui_error", "terminal", "text"]
+ui_warn = ["ui_warn", "terminal", "text"]
+prompt = ["prompt", "terminal", "text"]
+session_label = ["session_label", "terminal", "text"]

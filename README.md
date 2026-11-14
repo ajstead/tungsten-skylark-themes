@@ -3,8 +3,12 @@
 Official TungstenSkylark brand themes for Hermes surfaces (CLI, TUI, Desktop)
 plus a portable token sheet other apps can consume directly.
 
+**Eleven collection themes, all shipping as dual-mode (dark+light) skins:**
+Skylark (brand base), Ember, Dawn, Frost, Harbour, Meadow, Dusk, Rose, Ink,
+Phosphor, Brassworks.
+
 Source of truth for colours: the brand `ts-brand.css` / TS-Themes.md framework
-(nine themes × light/dark, six colour roles, ~10% accent discipline, Chakra
+(eleven themes × light/dark, six colour roles, ~10% accent discipline, Chakra
 Petch + Space Mono), expressed in the **W3C Design Tokens (DTCG) format**.
 Reference-only; nothing in this repo writes into the brand material.
 
@@ -13,6 +17,14 @@ Reference-only; nothing in this repo writes into the brand material.
 | Skin | Classification | Description |
 |---|---|---|
 | `tungsten-skylark` | dual (dark+light) | Skylark brand base — amber `#FFB24D` on tungsten `#232529`, text `#F5F2EC`; ships a `light_colors` overlay (cream `#F5F2EC`, amber `#9A5300`) |
+| `tungsten-ember` | dual (dark+light) | Tungsten Ember — forge red `#FF7A4E` on coal `#211C19`; light: ember `#B64524` on warm white `#F7F2ED` |
+| `skylark-dawn` | dual (dark+light) | Skylark Dawn — first light `#FF8F68` on night blue `#1C222C`; light: coral `#EE6C48` on pale morning `#EDF1F6` |
+| `skylark-frost` | dual (dark+light) | Skylark Frost — winter fell blue `#5AA5DE` on snow-night `#1B2127`; light: fell blue `#3F8EC9` on mist `#EFF3F6` |
+| `tungsten-harbour` | dual (dark+light) | Tungsten Harbour — working teal `#33A3A5` on deep water `#1A2323`; light: harbour teal `#187D80` on sea fog `#ECF3F3` |
+| `skylark-meadow` | dual (dark+light) | Skylark Meadow — grass green `#76BE51` on peat `#1F231C`; light: meadow green `#5C9C38` on daylight `#F1F4EC` |
+| `skylark-dusk` | dual (dark+light) | Skylark Dusk — twilight violet `#9C6BD8` on evening `#221F2B`; light: dusk violet `#8A55C8` on lavender-grey `#F1EFF5` |
+| `tungsten-rose` | dual (dark+light) | Tungsten Rose — copper rose `#E86577` on rose-dark `#241C1E`; light: rose `#CC4758` on blush `#F6F0EF` |
+| `tungsten-ink` | dual (dark+light) | Tungsten Ink — calm silver `#B5B8BE` on graphite-black `#16181D`; light: steel `#6B6E75` on paper `#F4F4F3` |
 | `tungsten-skylark-light` | light | Standalone Skylark light palette — kept for back-compat; identical to the `tungsten-skylark` overlay |
 | `tungsten-phosphor` | dual (dark+light) | Retro green-phosphor CRT: phosphor green `#00FF41` on near-black `#060D08`; light polarity is "paper printout": deep green `#0E6B2E` on paper `#F0F5EC` |
 | `tungsten-brassworks` | dual (dark+light) | Steampunk eleventh theme: gaslight copper `#E08A3C` on oiled iron `#1A130D`; light polarity is "parchment & copper": oxidised copper `#A0521C` on aged parchment `#F0E7D0` |

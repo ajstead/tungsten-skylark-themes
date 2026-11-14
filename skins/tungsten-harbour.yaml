@@ -1,0 +1,90 @@
+name: tungsten-harbour
+description: Tungsten Harbour — working water, steady (dark+light)
+colors:
+  banner_border: '#434C4C'
+  banner_title: '#33A3A5'
+  banner_accent: '#33A3A5'
+  banner_dim: '#8C9494'
+  banner_text: '#E9F1F0'
+  ui_accent: '#33A3A5'
+  ui_label: '#66BFBF'
+  ui_ok: '#76BE51'
+  ui_error: '#E86577'
+  ui_warn: '#FF7A4E'
+  prompt: '#E9F1F0'
+  input_rule: '#434C4C'
+  response_border: '#66BFBF'
+  session_label: '#66BFBF'
+  session_border: '#545D5C'
+  status_bar_bg: '#141A1A'
+  voice_status_bg: '#141A1A'
+  selection_bg: '#386161'
+  completion_menu_bg: '#1F2929'
+  completion_menu_current_bg: '#283B3B'
+  completion_menu_meta_bg: '#1F2929'
+  completion_menu_meta_current_bg: '#283B3B'
+spinner:
+  waiting_faces:
+  - (◦)
+  - (≈)
+  - (◦)
+  thinking_faces:
+  - (⚓)
+  - (≈)
+  - (◍)
+  thinking_verbs:
+  - checking the tide
+  - readying the catch
+  - steady on the swell
+  - coiling lines
+  - leading the lights home
+  wings:
+  - - «
+    - »
+  - - ‹
+    - ›
+branding:
+  agent_name: Tungsten Harbour
+  welcome: Welcome to Tungsten Harbour — type your message or /help for commands.
+  goodbye: Signed off. ⚓
+  response_label: ⚓ Harbour
+  prompt_symbol: ⚓
+  help_header: (⚓) Available Commands
+tool_prefix: ❘
+banner_logo: '[bold #33A3A5]TUNGSTEN HARBOUR[/]
+
+  '
+customCSS: '/* Tungsten Harbour — dark */
+
+  ::selection { background: rgba(102, 191, 191, 0.30); }
+
+  ::-webkit-scrollbar-thumb { background: #000000; border-radius: 6px; }
+
+  ::-webkit-scrollbar-thumb:hover { background: #33A3A5; }
+
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  '
+light_colors:
+  banner_border: '#B2BABA'
+  banner_title: '#17787B'
+  banner_accent: '#187D80'
+  banner_dim: '#666D6D'
+  banner_text: '#293534'
+  ui_accent: '#17787B'
+  ui_label: '#17787B'
+  ui_ok: '#47782B'
+  ui_error: '#BB4151'
+  ui_warn: '#BA4625'
+  prompt: '#293534'
+  input_rule: '#B2BABA'
+  response_border: '#4D9495'
+  session_label: '#17787B'
+  session_border: '#949E9D'
+  status_bar_bg: '#F7FCFC'
+  voice_status_bg: '#F7FCFC'
+  selection_bg: '#B3D9D9'
+  completion_menu_bg: '#F1F7F7'
+  completion_menu_current_bg: '#A7D4D5'
+  completion_menu_meta_bg: '#F1F7F7'
+  completion_menu_meta_current_bg: '#A7D4D5'
