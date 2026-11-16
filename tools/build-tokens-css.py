@@ -134,6 +134,7 @@ def main() -> int:
     # working roles + derived + typography + spacing
     fam = tokens["ts"]["font"]["family"]
     display_stack = ", ".join(f"'{f}'" if " " in f else f for f in val(fam["display"]))
+    body_stack = ", ".join(f"'{f}'" if " " in f else f for f in val(fam["body"]))
     mono_stack = ", ".join(val(fam["mono"]))
     sp = tokens["ts"]["dimension"]["spacing"]
     lines += [
@@ -154,6 +155,7 @@ def main() -> int:
         "    --ts-glow-strong: color-mix(in srgb, var(--ts-accent-soft) 42%, transparent);",
         "",
         f"    --font-display: {display_stack};",
+        f"    --font-body: {body_stack};",
         f"    --font-mono: {mono_stack};",
         "",
     ]

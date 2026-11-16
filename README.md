@@ -8,8 +8,9 @@ Skylark (brand base), Ember, Dawn, Frost, Harbour, Meadow, Dusk, Rose, Ink,
 Phosphor, Brassworks.
 
 Source of truth for colours: the brand `ts-brand.css` / TS-Themes.md framework
-(eleven themes × light/dark, six colour roles, ~10% accent discipline, Chakra
-Petch + Space Mono), expressed in the **W3C Design Tokens (DTCG) format**.
+(eleven themes × light/dark, six colour roles, ~10% accent discipline,
+Chakra Petch display + IBM Plex Sans body + Space Mono technical), expressed
+in the **W3C Design Tokens (DTCG) format**.
 Reference-only; nothing in this repo writes into the brand material.
 
 ## Skins

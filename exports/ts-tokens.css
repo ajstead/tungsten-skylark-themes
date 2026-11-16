@@ -125,6 +125,7 @@
     --ts-glow-strong: color-mix(in srgb, var(--ts-accent-soft) 42%, transparent);
 
     --font-display: 'Chakra Petch', 'Avenir Next', 'Segoe UI', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', sans-serif;
     --font-mono: Space Mono, ui-monospace, SF Mono, Menlo, monospace;
 
     --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px; --sp-5: 48px; --sp-6: 64px; --sp-7: 96px;
