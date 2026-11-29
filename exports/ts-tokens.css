@@ -107,6 +107,15 @@
     --th-accent-soft-l: #C48A55;--th-accent-soft-d: #8A5A2B;
     --th-ink-l: #FAF3E3;       --th-ink-d: #1A130D;
 }
+[data-theme='easel'] {
+    /* 12 · Easel Paper — the artist's sketchbook: dotted drawing paper, warm sepia ink, parchment surfaces. Twelfth collection member; originated in SwatchPad macOS. */
+    --th-bg-l: #F5F0E6;        --th-bg-d: #2B241E;
+    --th-surface-l: #FDFAF3;   --th-surface-d: #38302A;
+    --th-text-l: #42372C;      --th-text-d: #F5F0E6;
+    --th-accent-l: #42372C;    --th-accent-d: #C9A063;
+    --th-accent-soft-l: #A08858;--th-accent-soft-d: #A08858;
+    --th-ink-l: #F5F0E6;       --th-ink-d: #2B241E;
+}
 
 /* ---------- working roles (light by default) + derived ---------- */
 :root {
@@ -214,6 +223,10 @@ html[data-appearance='dark'],
 [data-theme='brassworks'] {
     --ts-accent-text-l: #A0521C;   /* on #F0E7D0: 4.58:1 */
     --ts-accent-text-d: #E08A3C;   /* on #1A130D: 6.89:1 */
+}
+[data-theme='easel'] {
+    --ts-accent-text-l: #42372C;   /* on #F5F0E6: 10.19:1 */
+    --ts-accent-text-d: #C9A063;   /* on #2B241E: 6.33:1 */
 }
 
 /* Semantic roles: derived, AA-audited (recipes in tokens.json $extensions).
@@ -328,6 +341,16 @@ html[data-appearance='dark'],
     --ts-warn-d: #FF7A4E;   /* on #1A130D: 7.13:1 */
     --ts-selection-l: #DEC29F;
     --ts-selection-d: #472F19;
+}
+[data-theme='easel'] {
+    --ts-ok-l: #45752A;   /* on #F5F0E6: 4.83:1 */
+    --ts-ok-d: #76BE51;   /* on #2B241E: 6.74:1 */
+    --ts-error-l: #B8404F;   /* on #F5F0E6: 4.76:1 */
+    --ts-error-d: #E86577;   /* on #2B241E: 4.77:1 */
+    --ts-warn-l: #B64524;   /* on #F5F0E6: 4.78:1 */
+    --ts-warn-d: #FF7A4E;   /* on #2B241E: 5.93:1 */
+    --ts-selection-l: #D3C6AD;
+    --ts-selection-d: #5A4C35;
 }
 :root {
     --ts-accent-text: var(--ts-accent-text-l);

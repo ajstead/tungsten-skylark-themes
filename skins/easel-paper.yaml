@@ -1,0 +1,91 @@
+name: easel-paper
+description: 'Easel Paper — the artist''s sketchbook: sepia ink on drawing paper (dark+light)'
+colors:
+  banner_border: '#4A3F33'
+  banner_title: '#C9A063'
+  banner_accent: '#B59765'
+  banner_dim: '#9A8C79'
+  banner_text: '#F5F0E6'
+  ui_accent: '#C9A063'
+  ui_label: '#B59765'
+  ui_ok: '#76BE51'
+  ui_error: '#E86577'
+  ui_warn: '#FF7A4E'
+  prompt: '#F5F0E6'
+  input_rule: '#4A3F33'
+  response_border: '#A08858'
+  session_label: '#B59765'
+  session_border: '#5C503F'
+  status_bar_bg: '#221C17'
+  voice_status_bg: '#221C17'
+  selection_bg: '#5A4C35'
+  completion_menu_bg: '#38302A'
+  completion_menu_current_bg: '#453A2F'
+  completion_menu_meta_bg: '#38302A'
+  completion_menu_meta_current_bg: '#453A2F'
+spinner:
+  waiting_faces:
+  - (·)
+  - (✎)
+  - (·)
+  thinking_faces:
+  - (✎)
+  - (·)
+  - (✐)
+  thinking_verbs:
+  - sharpening the pencil
+  - sketching the underdrawing
+  - lifting the brush
+  - taping the paper down
+  - waiting for the fixative
+  wings:
+  - - (ᵕ
+    - ᵕ)
+  - - (·
+    - ·)
+branding:
+  agent_name: Easel Paper
+  welcome: The paper is taped down and the pencils are sharp — type your message or
+    /help for commands.
+  goodbye: Sketch saved. The easel folds. ✎
+  response_label: ✎ Sketchbook
+  prompt_symbol: ✎
+  help_header: (✎) Available Commands
+tool_prefix: ❘
+banner_logo: '[bold #C9A063]EASEL[/] [bold #A08858]PAPER[/]
+
+  '
+customCSS: '/* Easel Paper — permanent collection theme */
+
+  ::selection { background: rgba(160, 136, 88, 0.30); }
+
+  ::-webkit-scrollbar-thumb { background: #38302A; border-radius: 6px; }
+
+  ::-webkit-scrollbar-thumb:hover { background: #C9A063; }
+
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  '
+light_colors:
+  banner_border: '#D8CDB9'
+  banner_title: '#42372C'
+  banner_accent: '#6B5D49'
+  banner_dim: '#6E6250'
+  banner_text: '#42372C'
+  ui_accent: '#42372C'
+  ui_label: '#42372C'
+  ui_ok: '#45752A'
+  ui_error: '#B8404F'
+  ui_warn: '#B64524'
+  prompt: '#42372C'
+  input_rule: '#D8CDB9'
+  response_border: '#6B5D49'
+  session_label: '#42372C'
+  session_border: '#A99B84'
+  status_bar_bg: '#EEF0E3'
+  voice_status_bg: '#EEF0E3'
+  selection_bg: '#D3C6AD'
+  completion_menu_bg: '#FDFAF3'
+  completion_menu_current_bg: '#EBE4D2'
+  completion_menu_meta_bg: '#FDFAF3'
+  completion_menu_meta_current_bg: '#EBE4D2'
