@@ -3,12 +3,12 @@
 Official TungstenSkylark brand themes for Hermes surfaces (CLI, TUI, Desktop)
 plus a portable token sheet other apps can consume directly.
 
-**Eleven collection themes, all shipping as dual-mode (dark+light) skins:**
+**Twelve collection themes, all shipping as dual-mode (dark+light) skins:**
 Skylark (brand base), Ember, Dawn, Frost, Harbour, Meadow, Dusk, Rose, Ink,
-Phosphor, Brassworks.
+Phosphor, Brassworks, Easel Paper.
 
 Source of truth for colours: the brand `ts-brand.css` / TS-Themes.md framework
-(eleven themes × light/dark, six colour roles, ~10% accent discipline,
+(twelve themes × light/dark, six colour roles, ~10% accent discipline,
 Chakra Petch display + IBM Plex Sans body + Space Mono technical), expressed
 in the **W3C Design Tokens (DTCG) format**.
 Reference-only; nothing in this repo writes into the brand material.
@@ -29,6 +29,7 @@ Reference-only; nothing in this repo writes into the brand material.
 | `tungsten-skylark-light` | light | Standalone Skylark light palette — kept for back-compat; identical to the `tungsten-skylark` overlay |
 | `tungsten-phosphor` | dual (dark+light) | Retro green-phosphor CRT: phosphor green `#00FF41` on near-black `#060D08`; light polarity is "paper printout": deep green `#0E6B2E` on paper `#F0F5EC` |
 | `tungsten-brassworks` | dual (dark+light) | Steampunk eleventh theme: gaslight copper `#E08A3C` on oiled iron `#1A130D`; light polarity is "parchment & copper": oxidised copper `#A0521C` on aged parchment `#F0E7D0` |
+| `easel-paper` | dual (dark+light) | Easel Paper — the artist's sketchbook: sepia ink `#42372C` on drawing paper `#F5F0E6` (light); studio-lamp gold `#C9A063` on lamplit brown `#2B241E` (dark); the collection's twelfth member, originated in SwatchPad macOS |
 
 Apply (repaints every surface within ~a second):
 

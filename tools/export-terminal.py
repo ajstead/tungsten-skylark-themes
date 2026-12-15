@@ -29,7 +29,7 @@ DISPLAY = {
     "harbour": "Tungsten Harbour", "meadow": "Skylark Meadow",
     "dusk": "Skylark Dusk", "rose": "Tungsten Rose",
     "ink": "Tungsten Ink", "phosphor": "Tungsten Phosphor",
-    "brassworks": "Tungsten Brassworks",
+    "brassworks": "Tungsten Brassworks", "easel": "Easel Paper",
 }
 # file-name slugs MUST carry the correct metal/bird prefix from the display
 # name (site-verified): skylark-dawn.terminal, NOT tungsten-dawn.terminal.
