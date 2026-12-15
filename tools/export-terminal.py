@@ -154,6 +154,27 @@ def main() -> int:
     tokens = json.load(open(os.path.join(ROOT, "themes", "tokens.json")))
     themes = tokens["ts"]["color"]["theme"]
 
+    # art-lane candidates (art-lane/<slug>/tokens.json) share the theme shape but
+    # are NOT ratified collection members: they get .terminal exports so the
+    # profile set is complete, and nothing else. Registry entries below keep the
+    # exporter's naming law (display name -> slug) without polluting DISPLAY.
+    display = dict(DISPLAY)
+    slug = dict(SLUG)
+    lane_themes = {}
+    lane_dir = os.path.join(ROOT, "art-lane")
+    if os.path.isdir(lane_dir):
+        for d in sorted(os.listdir(lane_dir)):
+            tf = os.path.join(lane_dir, d, "tokens.json")
+            if not os.path.isfile(tf):
+                continue
+            doc = json.load(open(tf))
+            for tid, th in doc["ts"]["color"]["theme"].items():
+                meta = (th.get("$extensions", {}).get("ts", {}).get("artLane", {}))
+                display[tid] = meta.get("display", tid)
+                slug[tid] = meta.get("slug", d)
+                lane_themes[tid] = th
+    themes = {**themes, **lane_themes}
+
     written, fails, report = 0, [], []
     for tid, th in themes.items():
         for mode in ("light", "dark"):
@@ -180,8 +201,8 @@ def main() -> int:
                       "bold/accentText": ratio(pal.get("accentText", pal["accent"]), pal["bg"])}
             bad = {k: v for k, v in checks.items() if v < 4.5}
             suffix = "" if mode == "dark" else "-light"
-            name = f"{DISPLAY[tid]}{' (Light)' if mode == 'light' else ''}"
-            fname = f"{SLUG[tid]}{suffix}.terminal"
+            name = f"{display[tid]}{' (Light)' if mode == 'light' else ''}"
+            fname = f"{slug[tid]}{suffix}.terminal"
             if bad:
                 fails.append(f"{fname}: FAIL {bad}")
                 continue

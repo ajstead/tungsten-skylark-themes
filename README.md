@@ -150,14 +150,43 @@ All 55 declared pairs pass; re-run `python3 tools/build.py` to re-verify.
 ├── plugin.json          # Agent Plugins v1 manifest
 ├── skins/               # build output — committed, one skin per theme
 ├── themes/
-│   ├── tokens.json      # portable brand tokens (all 9 brand themes)
+│   ├── tokens.json      # portable brand tokens (all 11 collection themes)
 │   ├── tungsten-skylark/        (dark)  colors.toml + meta.json
 │   └── tungsten-skylark-light/ (light) colors.toml + meta.json
-├── exports/ts-tokens.css  # generated CSS custom-property sheet
-└── tools/               # build.py (skins+audit), build-tokens-css.py
+├── art-lane/            # NON-ratified candidates (see below) — no skins
+│   └── easel-paper/     tokens.json + README (candidate, not canon)
+├── exports/
+│   ├── ts-tokens.css    # generated CSS custom-property sheet (11 ratified)
+│   ├── terminal/        # 24 Terminal.app profiles (11 themes + 1 candidate) ×2
+│   └── theme-library.html  # generated card reference (11 + 1 candidate)
+└── tools/               # build.py, build-tokens-css.py, export-terminal.py,
+                         # generate-theme-library.py
 ```
 
+## Art-lane candidates (not collection themes)
+
+Preserved for art-based apps that may adopt one deliberately; **not** ratified,
+**not** in `ts-tokens.css`, **not** in the eleven-theme count, and no skin is
+built for them.
+
+| Candidate | Palette | Measured contrast | Open question |
+|---|---|---|---|
+| **Easel Paper** (`art-lane/easel-paper/`) | light `#F5F0E6` paper / `#42372C` sepia ink (`accent = text`) · dark `#2B241E` / `#F5F0E6` with `#C9A063` gold | body text 10.19:1 light / 13.46:1 dark (AAA); accent 10.19 / 6.33:1; semantics 4.88–6.74:1 (AA) | **Typography PENDING** — the source styling used Georgia serif-italic, outside the Chakra Petch / IBM Plex Sans / Space Mono system (Georgia is also not OFL/self-hostable). A Studios ruling is needed before any art app adopts a serif accent; nothing has been resolved silently. |
+
+Provenance: Easel Paper originated in the deprecated `~/LumoCode/TS-Website`
+tree (theme `t12`), never appeared in TS-Themes.md, and was preserved here
+(after the parity audit found it as the only theme missing from canon) rather
+than being lost with the archived tree. Rules for the area: `art-lane/README.md`.
+
 ## Brand notes
+
+- Typography triad (ratified Nov 2026): **Chakra Petch** display only
+  (wordmark, headings, buttons, kickers), **IBM Plex Sans** body text,
+  **Space Mono** technical/mono. Tokens carry `font.family.display`,
+  `font.family.body` and `font.family.mono`; `ts-tokens.css` emits
+  `--font-display`, `--font-body` and `--font-mono`. The pack ships no font
+  binaries — @font-face rules and the OFL files live in the brand repo and in
+  each product (they are size-heavy and licensed per-file).
 
 - Amber discipline: ~10% accent per screen; skins keep amber to titles,
   labels, borders and spinners.

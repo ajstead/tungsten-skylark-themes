@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tungsten Skylark — Theme Library Reference</title>
+<style>
+  :root { --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          --font-mono: "SF Mono", Menlo, Consolas, monospace; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans); background: #F5F2EC; color: #3C3F44;
+         min-height: 100vh; transition: background 0.25s; }
+  body.dark { background: #1D1E20; color: #ECECEC; }
+
+  header { padding: 2.5rem 2rem 1rem; text-align: center;
+           border-bottom: 1px solid rgba(128,128,128,0.2); }
+  h1 { font-size: 1.75rem; letter-spacing: 0.06em; }
+  h1 .metal { font-weight: 800; } h1 .bird { font-weight: 300; opacity: 0.75; }
+  header p { font-size: 0.8rem; opacity: 0.6; margin-top: 0.4rem; font-family: var(--font-mono); }
+
+  .toolbar { display: flex; gap: 1rem; justify-content: center; align-items: center;
+             padding: 1.25rem; flex-wrap: wrap; }
+  .toolbar label { font-size: 0.75rem; opacity: 0.65; letter-spacing: 0.05em; }
+  .toolbar select { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.5rem 1rem;
+                    border-radius: 8px; border: 1px solid rgba(128,128,128,0.35);
+                    background: inherit; color: inherit; cursor: pointer; min-width: 220px; }
+  body.dark .toolbar select { background: #2A2B2E; }
+  .toggle { font-family: var(--font-mono); font-size: 0.8rem; padding: 0.5rem 1.25rem;
+            border-radius: 8px; border: 1px solid rgba(128,128,128,0.35); background: inherit;
+            color: inherit; cursor: pointer; letter-spacing: 0.05em; }
+  body.dark .toggle { background: #2A2B2E; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+           gap: 1.25rem; margin-top: 1.5rem; }
+  h2.section { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase;
+               opacity: 0.55; margin-top: 2.5rem; font-family: var(--font-mono); }
+
+  .card { border-radius: 12px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+          background: var(--bg); color: var(--text);
+          box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column;
+          transition: background 0.25s, color 0.25s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+  body.dark .card { background: var(--dd-bg); color: var(--dd-text);
+                    border-color: color-mix(in srgb, var(--dd-text) 20%, transparent); }
+  .card.candidate { border-style: dashed; border-width: 2px; }
+
+  .card-head { padding: 1rem 1.25rem 0.75rem; }
+  .card-num { font-family: var(--font-mono); font-size: 0.65rem; opacity: 0.5; letter-spacing: 0.12em; }
+  .lane-badge { display: inline-block; margin-left: 0.4rem; padding: 1px 6px;
+                border: 1px dashed currentColor; border-radius: 3px; opacity: 0.75; }
+  .card-title { font-weight: 700; font-size: 1.05rem; margin-top: 0.15rem; }
+  .card-desc { font-size: 0.78rem; opacity: 0.6; line-height: 1.45; margin-top: 0.3rem; min-height: 3.2em; }
+  body.dark .card-desc { opacity: 0.75; }
+
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); height: 56px; }
+  .sw { position: relative; }
+  .sw span { position: absolute; bottom: 4px; left: 4px; right: 4px; font-family: var(--font-mono);
+             font-size: 0.55rem; color: rgba(0,0,0,0.6); background: rgba(255,255,255,0.78);
+             border-radius: 3px; padding: 1px 3px; display: none; text-align: center; }
+  .card:hover .sw span { display: block; }
+
+  .demo { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .btn { border: none; border-radius: 8px; padding: 0.5rem 1.25rem; font-weight: 600;
+         font-size: 0.8rem; cursor: default; letter-spacing: 0.04em; text-align: center;
+         background: var(--acc); color: var(--ink); }
+  .btn.soft { background: var(--soft); color: var(--ink); opacity: 0.92; }
+  .chip { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.3rem 0.7rem;
+          border-radius: 999px; align-self: flex-start; letter-spacing: 0.06em;
+          background: color-mix(in srgb, var(--soft) 24%, transparent);
+          border: 1px solid color-mix(in srgb, var(--soft) 55%, transparent); color: var(--text); }
+  body.dark .btn { background: var(--dd-acc); color: var(--dd-ink); }
+  body.dark .btn.soft { background: var(--dd-soft); color: var(--dd-ink); opacity: 0.95; }
+  body.dark .chip { background: color-mix(in srgb, var(--dd-soft) 26%, transparent);
+                    border-color: color-mix(in srgb, var(--dd-soft) 55%, transparent);
+                    color: var(--dd-text); }
+
+  .alert { border-radius: 6px; padding: 0.45rem 0.75rem; font-size: 0.72rem; font-weight: 500;
+           display: flex; align-items: center; gap: 0.5rem; }
+  .alert .icon { font-weight: 700; }
+  .alerts { display: flex; flex-direction: column; gap: 0.35rem; padding: 0 1.25rem 1rem; }
+  .alert.ok   { color: var(--ok);   background: color-mix(in srgb, var(--ok) 13%, transparent);
+                border: 1px solid color-mix(in srgb, var(--ok) 38%, transparent); }
+  .alert.err  { color: var(--err);  background: color-mix(in srgb, var(--err) 11%, transparent);
+                border: 1px solid color-mix(in srgb, var(--err) 38%, transparent); }
+  .alert.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 11%, transparent);
+                border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); }
+  .alert.info { color: var(--info); background: color-mix(in srgb, var(--info) 7%, transparent);
+                border: 1px solid color-mix(in srgb, var(--info) 28%, transparent); }
+  body.dark .alert.ok   { color: var(--dd-ok);   background: color-mix(in srgb, var(--dd-ok) 15%, transparent);
+                          border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent); }
+  body.dark .alert.err  { color: var(--dd-err);  background: color-mix(in srgb, var(--dd-err) 13%, transparent);
+                          border-color: color-mix(in srgb, var(--dd-err) 45%, transparent); }
+  body.dark .alert.warn { color: var(--dd-warn); background: color-mix(in srgb, var(--dd-warn) 13%, transparent);
+                          border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent); }
+  body.dark .alert.info { color: var(--dd-info); background: color-mix(in srgb, var(--dd-info) 8%, transparent);
+                          border-color: color-mix(in srgb, var(--dd-info) 30%, transparent); }
+
+  .card-foot { margin-top: auto; padding: 0.75rem 1.25rem; font-family: var(--font-mono);
+               font-size: 0.62rem; opacity: 0.45;
+               border-top: 1px dashed color-mix(in srgb, var(--text) 30%, transparent); }
+  body.dark .card-foot { border-top-color: color-mix(in srgb, var(--dd-text) 30%, transparent); }
+  .footer-note { margin-top: 2.5rem; text-align: center; font-size: 0.72rem; opacity: 0.55;
+                 font-family: var(--font-mono); line-height: 1.8; }
+  body.dark .footer-note { opacity: 0.65; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="metal">TUNGSTEN</span> <span class="bird">SKYLARK</span> — Theme Library</h1>
+  <p>11 ratified collection themes + 1 art-lane candidate &middot; dual-mode (light + dark) &middot; WCAG-verified &middot; pack v0.7.0 &middot; dark toggle flips each card to its true dark polarity</p>
+</header>
+<div class="toolbar">
+  <label>jump to theme</label>
+  <select id="picker" onchange="document.getElementById(this.value)?.scrollIntoView({behavior:'smooth'})">
+    <option value="">— select —</option>
+  </select>
+  <button class="toggle" onclick="document.body.classList.toggle('dark')">◐ dark mode</button>
+</div>
+<main>
+<section class="cards">
+  <article class="card" id="t400429" data-slug="skylark"
+    style="--bg:#F5F2EC;--surf:#FFF9F0;--text:#3C3F44;--acc:#FFA42B;--soft:#FFC968;--ink:#232529;--ok:#497B2C;--err:#C04353;--warn:#BF4826;--info:#3C3F44;--dd-bg:#232529;--dd-surf:#3C3F44;--dd-text:#F5F2EC;--dd-acc:#FFB24D;--dd-soft:#FFC968;--dd-ink:#232529;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#F5F2EC">
+    <div class="card-head">
+      <div class="card-num">01 · dual-mode </div>
+      <div class="card-title">Skylark</div>
+      <p class="card-desc">Heavy metal, light wings. The brand base — cream canvas, graphite text, incandescent amber glow.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: the brand · ok/err/warn 4.53/4.51/4.51 light · 6.76/4.79/5.95 dark</div>
+  </article>
+  <article class="card" id="t795864" data-slug="ember"
+    style="--bg:#F7F2ED;--surf:#FFFAF2;--text:#3A332F;--acc:#E4562D;--soft:#FF8B5E;--ink:#FFFFFF;--ok:#497B2C;--err:#C04353;--warn:#BF4826;--info:#3A332F;--dd-bg:#211C19;--dd-surf:#362E29;--dd-text:#F6EFE8;--dd-acc:#FF7A4E;--dd-soft:#FFA277;--dd-ink:#211C19;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#F6EFE8">
+    <div class="card-head">
+      <div class="card-num">02 · dual-mode </div>
+      <div class="card-title">Ember</div>
+      <p class="card-desc">The heat before the shine. Forge red on warm paper — energetic, unapologetic, the power-user theme.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: power · ok/err/warn 4.55/4.53/4.53 light · 7.43/5.27/6.54 dark</div>
+  </article>
+  <article class="card" id="t696597" data-slug="dawn"
+    style="--bg:#EDF1F6;--surf:#F8FAFD;--text:#2D3340;--acc:#EE6C48;--soft:#F9A887;--ink:#FFFFFF;--ok:#487A2C;--err:#BE4252;--warn:#BD4725;--info:#2D3340;--dd-bg:#1C222C;--dd-surf:#2C3442;--dd-text:#EDF1F7;--dd-acc:#FF8F68;--dd-soft:#FFB695;--dd-ink:#1C222C;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#EDF1F7">
+    <div class="card-head">
+      <div class="card-num">03 · dual-mode </div>
+      <div class="card-title">Dawn</div>
+      <p class="card-desc">The skylark's singing hour. Cool blue-grey canvas meets a peach glow — the deliberate odd-one-out.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: distinctive · ok/err/warn 4.52/4.53/4.52 light · 7.04/4.99/6.20 dark</div>
+  </article>
+  <article class="card" id="t616692" data-slug="frost"
+    style="--bg:#EFF3F6;--surf:#F9FBFD;--text:#2A3138;--acc:#3F8EC9;--soft:#7CB6DE;--ink:#FFFFFF;--ok:#497B2C;--err:#C04353;--warn:#BF4826;--info:#2A3138;--dd-bg:#1B2127;--dd-surf:#2A323A;--dd-text:#E8EEF3;--dd-acc:#5AA5DE;--dd-soft:#8FC6EC;--dd-ink:#FFFFFF;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#E8EEF3">
+    <div class="card-head">
+      <div class="card-num">04 · dual-mode </div>
+      <div class="card-title">Frost</div>
+      <p class="card-desc">First frost on the fells. Cold, clear, quiet — crisp steel blue for long work sessions.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: focus · ok/err/warn 4.53/4.51/4.51 light · 7.15/5.07/6.30 dark</div>
+  </article>
+  <article class="card" id="t551340" data-slug="harbour"
+    style="--bg:#ECF3F3;--surf:#F7FCFC;--text:#293534;--acc:#187D80;--soft:#5DB2B3;--ink:#FFFFFF;--ok:#487B2C;--err:#BF4353;--warn:#BE4826;--info:#293534;--dd-bg:#1A2323;--dd-surf:#293433;--dd-text:#E9F1F0;--dd-acc:#33A3A5;--dd-soft:#66BFBF;--dd-ink:#FFFFFF;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#E9F1F0">
+    <div class="card-head">
+      <div class="card-num">05 · dual-mode </div>
+      <div class="card-title">Harbour</div>
+      <p class="card-desc">The river running through the city. Calm teal, unhurried — the steady second choice.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: steady · ok/err/warn 4.51/4.51/4.51 light · 7.07/5.01/6.22 dark</div>
+  </article>
+  <article class="card" id="t86856" data-slug="meadow"
+    style="--bg:#F1F4EC;--surf:#FBFDF7;--text:#32372D;--acc:#5C9C38;--soft:#94C468;--ink:#FFFFFF;--ok:#497B2C;--err:#C14353;--warn:#C04826;--info:#32372D;--dd-bg:#1F231C;--dd-surf:#2E3529;--dd-text:#EFF3E7;--dd-acc:#76BE51;--dd-soft:#A3D67E;--dd-ink:#FFFFFF;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#EFF3E7">
+    <div class="card-head">
+      <div class="card-num">06 · dual-mode </div>
+      <div class="card-title">Meadow</div>
+      <p class="card-desc">Where the skylark actually sings. Grassland daylight — a confident meadow green, not a neon.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: daylight · ok/err/warn 4.55/4.50/4.50 light · 7.04/4.99/6.19 dark</div>
+  </article>
+  <article class="card" id="t737035" data-slug="dusk"
+    style="--bg:#F1EFF5;--surf:#FBF9FD;--text:#343040;--acc:#8A55C8;--soft:#B489DE;--ink:#FFFFFF;--ok:#48792C;--err:#BD4252;--warn:#BC4725;--info:#343040;--dd-bg:#201D27;--dd-surf:#312C3B;--dd-text:#EFEBF5;--dd-acc:#9C6BD8;--dd-soft:#BE93E6;--dd-ink:#FFFFFF;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#EFEBF5">
+    <div class="card-head">
+      <div class="card-num">07 · dual-mode </div>
+      <div class="card-title">Dusk</div>
+      <p class="card-desc">The skylark comes in at dusk. Twilight violet for night owls — its identity leans on the dark mode.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: nocturnal · ok/err/warn 4.55/4.53/4.53 light · 7.31/5.18/6.43 dark</div>
+  </article>
+  <article class="card" id="t384092" data-slug="rose"
+    style="--bg:#F6F0EF;--surf:#FDF8F7;--text:#3C3130;--acc:#CC4758;--soft:#EF8B97;--ink:#FFFFFF;--ok:#487A2C;--err:#BF4252;--warn:#BE4725;--info:#3C3130;--dd-bg:#231E1E;--dd-surf:#352E2E;--dd-text:#F6F0EF;--dd-acc:#E86577;--dd-soft:#F2939F;--dd-ink:#FFFFFF;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#F6F0EF">
+    <div class="card-head">
+      <div class="card-num">08 · dual-mode </div>
+      <div class="card-title">Rose</div>
+      <p class="card-desc">Warmth, softness, dusk on the moor. Rose-coral — warmth traded for softness.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: gentle · ok/err/warn 4.55/4.53/4.52 light · 7.25/5.14/6.38 dark</div>
+  </article>
+  <article class="card" id="t975788" data-slug="ink"
+    style="--bg:#F4F4F3;--surf:#FCFCFC;--text:#2F2F2E;--acc:#6B6E75;--soft:#9A9DA3;--ink:#FFFFFF;--ok:#497C2D;--err:#C24354;--warn:#C04926;--info:#2F2F2E;--dd-bg:#1D1E20;--dd-surf:#2D2F33;--dd-text:#ECECEC;--dd-acc:#B5B8BE;--dd-soft:#D6D8DC;--dd-ink:#2F2F2E;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#ECECEC">
+    <div class="card-head">
+      <div class="card-num">09 · dual-mode </div>
+      <div class="card-title">Ink</div>
+      <p class="card-desc">The element itself, no flame. Monochrome greys — maximum calm, all hue reserved for the spark.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: calm · ok/err/warn 4.54/4.52/4.52 light · 7.35/5.21/6.47 dark</div>
+  </article>
+  <article class="card" id="t96268" data-slug="phosphor"
+    style="--bg:#EEF4EE;--surf:#F8FCF8;--text:#1B2A1E;--acc:#0E6B2E;--soft:#35A85C;--ink:#FFFFFF;--ok:#497B2C;--err:#C04353;--warn:#BF4826;--info:#1B2A1E;--dd-bg:#060D08;--dd-surf:#0E1A10;--dd-text:#CFF5D3;--dd-acc:#00FF41;--dd-soft:#5CFF86;--dd-ink:#04120A;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#CFF5D3">
+    <div class="card-head">
+      <div class="card-num">10 · dual-mode </div>
+      <div class="card-title">Phosphor</div>
+      <p class="card-desc">The cathode's glow. Retro green-phosphor CRT — light polarity is the "paper printout".</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: retro terminal · ok/err/warn 4.53/4.51/4.51 light · 8.66/6.14/7.62 dark</div>
+  </article>
+  <article class="card" id="t76609" data-slug="brassworks"
+    style="--bg:#F0E7D0;--surf:#FAF3E3;--text:#33261A;--acc:#A0521C;--soft:#C48A55;--ink:#FAF3E3;--ok:#45742A;--err:#B53F4E;--warn:#B34423;--info:#33261A;--dd-bg:#1A130D;--dd-surf:#2A1F15;--dd-text:#EFE2C8;--dd-acc:#E08A3C;--dd-soft:#8A5A2B;--dd-ink:#1A130D;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#EFE2C8">
+    <div class="card-head">
+      <div class="card-num">11 · dual-mode </div>
+      <div class="card-title">Brassworks</div>
+      <p class="card-desc">The workshop floor. Steampunk riff — copper gaslight on aged iron and parchment.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: steampunk workshop · ok/err/warn 4.50/4.50/4.52 light · 8.10/5.74/7.13 dark</div>
+  </article>
+</section>
+<h2 class="section">Art-lane candidates — not ratified, not collection members</h2>\n<section class="cards">  <article class="card candidate" id="t979558" data-slug="easel-paper"
+    style="--bg:#F5F0E6;--surf:#FDFAF3;--text:#42372C;--acc:#42372C;--soft:#A08858;--ink:#F5F0E6;--ok:#487A2C;--err:#BE4252;--warn:#BD4725;--info:#42372C;--dd-bg:#2B241E;--dd-surf:#38302A;--dd-text:#F5F0E6;--dd-acc:#C9A063;--dd-soft:#A08858;--dd-ink:#2B241E;--dd-ok:#76BE51;--dd-err:#E86577;--dd-warn:#FF7A4E;--dd-info:#F5F0E6">
+    <div class="card-head">
+      <div class="card-num">A1 · dual-mode <span class="lane-badge">art-lane candidate · not ratified</span></div>
+      <div class="card-title">Easel Paper</div>
+      <p class="card-desc">The artist's sketchbook — sepia ink on dotted drawing paper. The one non-industrial voice. Light accent = the ink itself; the page doesn't pretend otherwise.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg)"><span>bg</span></div>
+      <div class="sw" style="background:var(--surf)"><span>surf</span></div>
+      <div class="sw" style="background:var(--text)"><span>text</span></div>
+      <div class="sw" style="background:var(--acc)"><span>acc</span></div>
+      <div class="sw" style="background:var(--soft)"><span>soft</span></div>
+    </div>
+    <div class="demo">
+      <button class="btn">Primary Action</button>
+      <button class="btn soft">Soft Action</button>
+      <div class="chip">Active state</div>
+    </div>
+    <div class="alerts">
+      <div class="alert ok"><span class="icon">✓</span> Operation completed successfully</div>
+      <div class="alert err"><span class="icon">✕</span> Something went wrong</div>
+      <div class="alert warn"><span class="icon">⚠</span> Please review before continuing</div>
+      <div class="alert info"><span class="icon">ℹ</span> Informational notice</div>
+    </div>
+    <div class="card-foot">mood: the sketchbook · ok/err/warn 4.51/4.52/4.52 light · 6.74/4.77/5.93 dark</div>
+  </article>
+</section>
+<p class="footer-note">
+  Generated from themes/tokens.json by tools/generate-theme-library.py — do not hand-edit<br>
+  11 ratified themes &middot; all dual-mode &middot; WCAG 2.x verified &middot; pack v0.7.0<br>
+  Semantics derived from the ratified meadow/rose/ember anchors; accent labels AA-blended exactly as the skin and .terminal builders do.
+</p>
+</main>
+<script>
+  const picker = document.getElementById('picker');
+  document.querySelectorAll('.card').forEach((c, i) => {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.querySelector('.card-num').textContent.split(' · ')[0].padEnd(2)
+      + ' · ' + c.querySelector('.card-title').textContent;
+    picker.appendChild(opt);
+  });
+  document.querySelectorAll('.sw').forEach(sw => {
+    const hex = sw.getAttribute('style').match(/#[0-9A-Fa-f]{6}/);
+    sw.dataset.hex = hex ? hex[0].toUpperCase() : '';
+    const span = sw.querySelector('span');
+    const base = span.textContent;
+    sw.addEventListener('mouseenter', () => { span.textContent = base + '  ' + sw.dataset.hex; });
+  });
+</script>
+</body>
+</html>
