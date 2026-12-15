@@ -1,0 +1,647 @@
+{
+  "schema": "tungsten-skylark/themes@1",
+  "pack_version": "0.7.2",
+  "pack_commit": "13f815e",
+  "source_of_truth": "themes/tokens.json",
+  "note": "Generated \u2014 do not hand-edit. Semantic roles derived from the ratified meadow/rose/ember anchors and AA-blended per mode. label_ink is the label colour for text ON an accent fill; accent_text is the AA-safe colour for accent-coloured TEXT.",
+  "themes": [
+    {
+      "id": "skylark",
+      "num": "01",
+      "name": "Tungsten Skylark",
+      "default": true,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#F5F2EC",
+            "surface": "#FFF9F0",
+            "text": "#3C3F44",
+            "accent": "#FFA42B",
+            "accent_soft": "#FFC968",
+            "label_ink": "#232529",
+            "ok": "#497B2C",
+            "error": "#C04353",
+            "warn": "#BF4826",
+            "accent_text": "#9A5300",
+            "label_ink_safe": "#232529"
+          },
+          "contrast": {
+            "text_on_bg": 9.46,
+            "accent_on_bg": 1.77,
+            "label_ink_on_accent": 7.75,
+            "label_ink_safe_on_accent": 7.75,
+            "accent_text_on_bg": 5.2,
+            "ok_on_bg": 4.53,
+            "warn_on_bg": 4.51,
+            "error_on_bg": 4.51
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#232529",
+            "surface": "#3C3F44",
+            "text": "#F5F2EC",
+            "accent": "#FFB24D",
+            "accent_soft": "#FFC968",
+            "label_ink": "#232529",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#FFB24D",
+            "label_ink_safe": "#232529"
+          },
+          "contrast": {
+            "text_on_bg": 13.74,
+            "accent_on_bg": 8.57,
+            "label_ink_on_accent": 8.57,
+            "label_ink_safe_on_accent": 8.57,
+            "accent_text_on_bg": 8.57,
+            "ok_on_bg": 6.76,
+            "warn_on_bg": 5.95,
+            "error_on_bg": 4.79
+          }
+        }
+      }
+    },
+    {
+      "id": "ember",
+      "num": "02",
+      "name": "Tungsten Ember",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#F7F2ED",
+            "surface": "#FFFAF2",
+            "text": "#3A332F",
+            "accent": "#E4562D",
+            "accent_soft": "#FF8B5E",
+            "label_ink": "#FFFFFF",
+            "ok": "#497B2C",
+            "error": "#C14353",
+            "warn": "#C04826",
+            "accent_text": "#C04826",
+            "label_ink_safe": "#1E1E1D"
+          },
+          "contrast": {
+            "text_on_bg": 11.14,
+            "accent_on_bg": 3.33,
+            "label_ink_on_accent": 3.71,
+            "label_ink_safe_on_accent": 4.5,
+            "accent_text_on_bg": 4.5,
+            "ok_on_bg": 4.55,
+            "warn_on_bg": 4.5,
+            "error_on_bg": 4.5
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#211C19",
+            "surface": "#362E29",
+            "text": "#F6EFE8",
+            "accent": "#FF7A4E",
+            "accent_soft": "#FFA277",
+            "label_ink": "#211C19",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#FF7A4E",
+            "label_ink_safe": "#211C19"
+          },
+          "contrast": {
+            "text_on_bg": 14.81,
+            "accent_on_bg": 6.54,
+            "label_ink_on_accent": 6.54,
+            "label_ink_safe_on_accent": 6.54,
+            "accent_text_on_bg": 6.54,
+            "ok_on_bg": 7.43,
+            "warn_on_bg": 6.54,
+            "error_on_bg": 5.27
+          }
+        }
+      }
+    },
+    {
+      "id": "dawn",
+      "num": "03",
+      "name": "Skylark Dawn",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#EDF1F6",
+            "surface": "#F8FAFD",
+            "text": "#2D3340",
+            "accent": "#EE6C48",
+            "accent_soft": "#F9A887",
+            "label_ink": "#FFFFFF",
+            "ok": "#487A2C",
+            "error": "#BF4252",
+            "warn": "#BE4725",
+            "accent_text": "#B15136",
+            "label_ink_safe": "#2D2D2E"
+          },
+          "contrast": {
+            "text_on_bg": 11.16,
+            "accent_on_bg": 2.69,
+            "label_ink_on_accent": 3.05,
+            "label_ink_safe_on_accent": 4.5,
+            "accent_text_on_bg": 4.52,
+            "ok_on_bg": 4.52,
+            "warn_on_bg": 4.5,
+            "error_on_bg": 4.5
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#1C222C",
+            "surface": "#2C3442",
+            "text": "#EDF1F7",
+            "accent": "#FF8F68",
+            "accent_soft": "#FFB695",
+            "label_ink": "#1C222C",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#FF8F68",
+            "label_ink_safe": "#1C222C"
+          },
+          "contrast": {
+            "text_on_bg": 14.09,
+            "accent_on_bg": 7.14,
+            "label_ink_on_accent": 7.14,
+            "label_ink_safe_on_accent": 7.14,
+            "accent_text_on_bg": 7.14,
+            "ok_on_bg": 7.04,
+            "warn_on_bg": 6.2,
+            "error_on_bg": 4.99
+          }
+        }
+      }
+    },
+    {
+      "id": "frost",
+      "num": "04",
+      "name": "Skylark Frost",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#EFF3F6",
+            "surface": "#F9FBFD",
+            "text": "#2A3138",
+            "accent": "#3F8EC9",
+            "accent_soft": "#7CB6DE",
+            "label_ink": "#FFFFFF",
+            "ok": "#497B2C",
+            "error": "#C04353",
+            "warn": "#BF4826",
+            "accent_text": "#3474A4",
+            "label_ink_safe": "#212222"
+          },
+          "contrast": {
+            "text_on_bg": 11.8,
+            "accent_on_bg": 3.18,
+            "label_ink_on_accent": 3.54,
+            "label_ink_safe_on_accent": 4.5,
+            "accent_text_on_bg": 4.5,
+            "ok_on_bg": 4.53,
+            "warn_on_bg": 4.51,
+            "error_on_bg": 4.51
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#1B2127",
+            "surface": "#2A323A",
+            "text": "#E8EEF3",
+            "accent": "#5AA5DE",
+            "accent_soft": "#8FC6EC",
+            "label_ink": "#FFFFFF",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#5AA5DE",
+            "label_ink_safe": "#1B2127"
+          },
+          "contrast": {
+            "text_on_bg": 13.88,
+            "accent_on_bg": 6.09,
+            "label_ink_on_accent": 2.67,
+            "label_ink_safe_on_accent": 6.09,
+            "accent_text_on_bg": 6.09,
+            "ok_on_bg": 7.15,
+            "warn_on_bg": 6.3,
+            "error_on_bg": 5.07
+          }
+        }
+      }
+    },
+    {
+      "id": "harbour",
+      "num": "05",
+      "name": "Tungsten Harbour",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#ECF3F3",
+            "surface": "#F7FCFC",
+            "text": "#293534",
+            "accent": "#187D80",
+            "accent_soft": "#5DB2B3",
+            "label_ink": "#FFFFFF",
+            "ok": "#497B2C",
+            "error": "#BF4353",
+            "warn": "#BE4826",
+            "accent_text": "#187A7D",
+            "label_ink_safe": "#FFFFFF"
+          },
+          "contrast": {
+            "text_on_bg": 11.3,
+            "accent_on_bg": 4.36,
+            "label_ink_on_accent": 4.9,
+            "label_ink_safe_on_accent": 4.9,
+            "accent_text_on_bg": 4.54,
+            "ok_on_bg": 4.5,
+            "warn_on_bg": 4.51,
+            "error_on_bg": 4.51
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#1A2323",
+            "surface": "#293433",
+            "text": "#E9F1F0",
+            "accent": "#33A3A5",
+            "accent_soft": "#66BFBF",
+            "label_ink": "#FFFFFF",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#33A3A5",
+            "label_ink_safe": "#1A2323"
+          },
+          "contrast": {
+            "text_on_bg": 13.99,
+            "accent_on_bg": 5.29,
+            "label_ink_on_accent": 3.03,
+            "label_ink_safe_on_accent": 5.29,
+            "accent_text_on_bg": 5.29,
+            "ok_on_bg": 7.07,
+            "warn_on_bg": 6.22,
+            "error_on_bg": 5.01
+          }
+        }
+      }
+    },
+    {
+      "id": "meadow",
+      "num": "06",
+      "name": "Skylark Meadow",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#F1F4EC",
+            "surface": "#FBFDF7",
+            "text": "#32372D",
+            "accent": "#5C9C38",
+            "accent_soft": "#94C468",
+            "label_ink": "#FFFFFF",
+            "ok": "#497C2C",
+            "error": "#C14353",
+            "warn": "#C04826",
+            "accent_text": "#497C2C",
+            "label_ink_safe": "#262625"
+          },
+          "contrast": {
+            "text_on_bg": 10.98,
+            "accent_on_bg": 3.01,
+            "label_ink_on_accent": 3.35,
+            "label_ink_safe_on_accent": 4.52,
+            "accent_text_on_bg": 4.5,
+            "ok_on_bg": 4.5,
+            "warn_on_bg": 4.5,
+            "error_on_bg": 4.5
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#1F231C",
+            "surface": "#2E3529",
+            "text": "#EFF3E7",
+            "accent": "#76BE51",
+            "accent_soft": "#A3D67E",
+            "label_ink": "#FFFFFF",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#76BE51",
+            "label_ink_safe": "#1F231C"
+          },
+          "contrast": {
+            "text_on_bg": 14.17,
+            "accent_on_bg": 7.04,
+            "label_ink_on_accent": 2.27,
+            "label_ink_safe_on_accent": 7.04,
+            "accent_text_on_bg": 7.04,
+            "ok_on_bg": 7.04,
+            "warn_on_bg": 6.19,
+            "error_on_bg": 4.99
+          }
+        }
+      }
+    },
+    {
+      "id": "dusk",
+      "num": "07",
+      "name": "Skylark Dusk",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#F1EFF5",
+            "surface": "#FBF9FD",
+            "text": "#343040",
+            "accent": "#8A55C8",
+            "accent_soft": "#B489DE",
+            "label_ink": "#FFFFFF",
+            "ok": "#48792C",
+            "error": "#BE4252",
+            "warn": "#BD4725",
+            "accent_text": "#8853C4",
+            "label_ink_safe": "#FFFFFF"
+          },
+          "contrast": {
+            "text_on_bg": 11.2,
+            "accent_on_bg": 4.37,
+            "label_ink_on_accent": 4.98,
+            "label_ink_safe_on_accent": 4.98,
+            "accent_text_on_bg": 4.51,
+            "ok_on_bg": 4.55,
+            "warn_on_bg": 4.5,
+            "error_on_bg": 4.5
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#201D27",
+            "surface": "#312C3B",
+            "text": "#EFEBF5",
+            "accent": "#9C6BD8",
+            "accent_soft": "#BE93E6",
+            "label_ink": "#FFFFFF",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#9E6FD9",
+            "label_ink_safe": "#1D1A23"
+          },
+          "contrast": {
+            "text_on_bg": 14.11,
+            "accent_on_bg": 4.35,
+            "label_ink_on_accent": 3.81,
+            "label_ink_safe_on_accent": 4.5,
+            "accent_text_on_bg": 4.52,
+            "ok_on_bg": 7.31,
+            "warn_on_bg": 6.43,
+            "error_on_bg": 5.18
+          }
+        }
+      }
+    },
+    {
+      "id": "rose",
+      "num": "08",
+      "name": "Tungsten Rose",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#F6F0EF",
+            "surface": "#FDF8F7",
+            "text": "#3C3130",
+            "accent": "#CC4758",
+            "accent_soft": "#EF8B97",
+            "label_ink": "#FFFFFF",
+            "ok": "#487A2C",
+            "error": "#BF4353",
+            "warn": "#BE4826",
+            "accent_text": "#BF4353",
+            "label_ink_safe": "#FFFFFF"
+          },
+          "contrast": {
+            "text_on_bg": 11.13,
+            "accent_on_bg": 4.04,
+            "label_ink_on_accent": 4.56,
+            "label_ink_safe_on_accent": 4.56,
+            "accent_text_on_bg": 4.5,
+            "ok_on_bg": 4.55,
+            "warn_on_bg": 4.5,
+            "error_on_bg": 4.5
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#231E1E",
+            "surface": "#352E2E",
+            "text": "#F6F0EF",
+            "accent": "#E86577",
+            "accent_soft": "#F2939F",
+            "label_ink": "#FFFFFF",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#E86577",
+            "label_ink_safe": "#231E1E"
+          },
+          "contrast": {
+            "text_on_bg": 14.6,
+            "accent_on_bg": 5.14,
+            "label_ink_on_accent": 3.2,
+            "label_ink_safe_on_accent": 5.14,
+            "accent_text_on_bg": 5.14,
+            "ok_on_bg": 7.25,
+            "warn_on_bg": 6.38,
+            "error_on_bg": 5.14
+          }
+        }
+      }
+    },
+    {
+      "id": "ink",
+      "num": "09",
+      "name": "Tungsten Ink",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#F4F4F3",
+            "surface": "#FCFCFC",
+            "text": "#2F2F2E",
+            "accent": "#6B6E75",
+            "accent_soft": "#9A9DA3",
+            "label_ink": "#FFFFFF",
+            "ok": "#497C2D",
+            "error": "#C24354",
+            "warn": "#C04926",
+            "accent_text": "#6B6E75",
+            "label_ink_safe": "#FFFFFF"
+          },
+          "contrast": {
+            "text_on_bg": 12.18,
+            "accent_on_bg": 4.64,
+            "label_ink_on_accent": 5.11,
+            "label_ink_safe_on_accent": 5.11,
+            "accent_text_on_bg": 4.64,
+            "ok_on_bg": 4.54,
+            "warn_on_bg": 4.52,
+            "error_on_bg": 4.52
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#1D1E20",
+            "surface": "#2D2F33",
+            "text": "#ECECEC",
+            "accent": "#B5B8BE",
+            "accent_soft": "#D6D8DC",
+            "label_ink": "#2F2F2E",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#B5B8BE",
+            "label_ink_safe": "#2F2F2E"
+          },
+          "contrast": {
+            "text_on_bg": 14.12,
+            "accent_on_bg": 8.39,
+            "label_ink_on_accent": 6.74,
+            "label_ink_safe_on_accent": 6.74,
+            "accent_text_on_bg": 8.39,
+            "ok_on_bg": 7.35,
+            "warn_on_bg": 6.47,
+            "error_on_bg": 5.21
+          }
+        }
+      }
+    },
+    {
+      "id": "phosphor",
+      "num": "10",
+      "name": "Tungsten Phosphor",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#EEF4EE",
+            "surface": "#F8FCF8",
+            "text": "#1B2A1E",
+            "accent": "#0E6B2E",
+            "accent_soft": "#35A85C",
+            "label_ink": "#FFFFFF",
+            "ok": "#497B2C",
+            "error": "#C04353",
+            "warn": "#BF4826",
+            "accent_text": "#0E6B2E",
+            "label_ink_safe": "#FFFFFF"
+          },
+          "contrast": {
+            "text_on_bg": 13.47,
+            "accent_on_bg": 5.95,
+            "label_ink_on_accent": 6.64,
+            "label_ink_safe_on_accent": 6.64,
+            "accent_text_on_bg": 5.95,
+            "ok_on_bg": 4.53,
+            "warn_on_bg": 4.51,
+            "error_on_bg": 4.51
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#060D08",
+            "surface": "#0E1A10",
+            "text": "#CFF5D3",
+            "accent": "#00FF41",
+            "accent_soft": "#5CFF86",
+            "label_ink": "#04120A",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#00FF41",
+            "label_ink_safe": "#04120A"
+          },
+          "contrast": {
+            "text_on_bg": 16.52,
+            "accent_on_bg": 14.39,
+            "label_ink_on_accent": 14.03,
+            "label_ink_safe_on_accent": 14.03,
+            "accent_text_on_bg": 14.39,
+            "ok_on_bg": 8.66,
+            "warn_on_bg": 7.62,
+            "error_on_bg": 6.14
+          }
+        }
+      }
+    },
+    {
+      "id": "brassworks",
+      "num": "11",
+      "name": "Tungsten Brassworks",
+      "default": false,
+      "modes": {
+        "light": {
+          "roles": {
+            "bg": "#F0E7D0",
+            "surface": "#FAF3E3",
+            "text": "#33261A",
+            "accent": "#A0521C",
+            "accent_soft": "#C48A55",
+            "label_ink": "#FAF3E3",
+            "ok": "#45742A",
+            "error": "#B53F4E",
+            "warn": "#B44423",
+            "accent_text": "#A0521C",
+            "label_ink_safe": "#FAF3E3"
+          },
+          "contrast": {
+            "text_on_bg": 11.9,
+            "accent_on_bg": 4.58,
+            "label_ink_on_accent": 5.11,
+            "label_ink_safe_on_accent": 5.11,
+            "accent_text_on_bg": 4.58,
+            "ok_on_bg": 4.5,
+            "warn_on_bg": 4.5,
+            "error_on_bg": 4.5
+          }
+        },
+        "dark": {
+          "roles": {
+            "bg": "#1A130D",
+            "surface": "#2A1F15",
+            "text": "#EFE2C8",
+            "accent": "#E08A3C",
+            "accent_soft": "#8A5A2B",
+            "label_ink": "#1A130D",
+            "ok": "#76BE51",
+            "error": "#E86577",
+            "warn": "#FF7A4E",
+            "accent_text": "#E08A3C",
+            "label_ink_safe": "#1A130D"
+          },
+          "contrast": {
+            "text_on_bg": 14.33,
+            "accent_on_bg": 6.89,
+            "label_ink_on_accent": 6.89,
+            "label_ink_safe_on_accent": 6.89,
+            "accent_text_on_bg": 6.89,
+            "ok_on_bg": 8.1,
+            "warn_on_bg": 7.13,
+            "error_on_bg": 5.74
+          }
+        }
+      }
+    }
+  ]
+}
