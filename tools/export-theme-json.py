@@ -95,6 +95,24 @@ def label_on_fill(ink, accent, bg, floor=4.5):
     return best, ratio(best, accent)
 
 
+def safe_on(color, backing, floor=4.5):
+    """Blend `color` toward the far end of the light scale until it clears AA
+    against `backing`. Used for text sitting on a tinted chip: the tint lifts
+    the backing toward the text colour, so the raw role loses contrast."""
+    if ratio(color, backing) >= floor:
+        return color
+    toward = "#000000" if rel_lum(backing) > 0.5 else "#FFFFFF"
+    lo, hi, best = 0.0, 1.0, None
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        cand = mix(color, toward, mid)
+        if ratio(cand, backing) >= floor:
+            best, hi = cand, mid
+        else:
+            lo = mid
+    return best if best is not None else color
+
+
 def val(node):
     return node["$value"] if isinstance(node, dict) else node
 
@@ -138,17 +156,41 @@ def main() -> int:
                                     else aa_blend(pal["accent"], bg))
             lab, lab_ratio = label_on_fill(roles["label_ink"], roles["accent"], bg)
             roles["label_ink_safe"] = lab
+            # neutral informational role: the pack does NOT invent an
+            # informational hue (a derived ink<->accent mix lands on brown,
+            # which collides with warn's orange). Information is chromatic-
+            # free: `info` == `text`, exactly as the theme-library cards do it.
+            roles["info"] = pal["text"]
+
+            # semantic variants for real UI furniture:
+            #  - on_bg: the role itself (already AA vs bg by construction)
+            #  - chip_text: role blended until AA against its own 11% tint,
+            #    because a tint lifts the backing toward the text colour
+            #    (raw role on its tint measured as low as 3.77:1)
+            #  - label_on_fill: label colour for a SOLID role-coloured fill
+            chip_text, fill_label, ok_ratios = {}, {}, {}
+            for role in ("ok", "warn", "error", "info"):
+                tint = mix(bg, roles[role], 0.11)
+                chip_text[role] = safe_on(roles[role], tint)
+                fill_label[role], _ = label_on_fill(bg, roles[role], bg)
+                ok_ratios[role] = {
+                    "on_bg": ratio(roles[role], bg),
+                    "chip_text_on_tint": ratio(chip_text[role], tint),
+                    "label_on_fill": ratio(fill_label[role], roles[role]),
+                }
             entry["modes"][mode] = {
                 "roles": roles,
+                "semantic": {"on_bg": {r: roles[r] for r in ("ok", "warn", "error", "info")},
+                             "chip_text": chip_text,
+                             "label_on_fill": fill_label,
+                             "chip_tint": {r: mix(bg, roles[r], 0.11) for r in ("ok", "warn", "error", "info")}},
                 "contrast": {
                     "text_on_bg": ratio(roles["text"], bg),
                     "accent_on_bg": ratio(roles["accent"], bg),
                     "label_ink_on_accent": ratio(roles["label_ink"], roles["accent"]),
                     "label_ink_safe_on_accent": lab_ratio,
                     "accent_text_on_bg": ratio(roles["accent_text"], bg),
-                    "ok_on_bg": ratio(roles["ok"], bg),
-                    "warn_on_bg": ratio(roles["warn"], bg),
-                    "error_on_bg": ratio(roles["error"], bg),
+                    "semantic": ok_ratios,
                 }}
         out["themes"].append(entry)
 

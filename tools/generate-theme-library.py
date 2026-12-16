@@ -133,10 +133,23 @@ def card(t):
     msgs = DEFAULT_MSGS
 
     def decls(pd, sd, info, prefix=""):
+        # alert text sits on a tint of its own role, which lifts the backing
+        # toward the text colour and costs contrast (measured as low as
+        # 3.77:1). Emit a tint-safe variant per role alongside the raw one.
+        def tint_safe(role_color, bg):
+            tint = mix(bg, role_color, 0.13)
+            if ratio(role_color, tint) >= 4.5:
+                return role_color
+            return aa_blend(role_color, tint)
+        ok_t = tint_safe(sd["ok"], pd["bg"])
+        err_t = tint_safe(sd["error"], pd["bg"])
+        warn_t = tint_safe(sd["warn"], pd["bg"])
+        info_t = tint_safe(info, pd["bg"])
         pairs = [("bg", pd["bg"]), ("surf", pd["surf"]), ("text", pd["text"]),
                  ("acc", pd["acc"]), ("soft", pd["soft"]), ("ink", pd["ink"]),
                  ("ok", sd["ok"]), ("err", sd["error"]), ("warn", sd["warn"]),
-                 ("info", info)]
+                 ("info", info),
+                 ("ok-t", ok_t), ("err-t", err_t), ("warn-t", warn_t), ("info-t", info_t)]
         return ";".join(f"--{prefix}{k}:{v}" for k, v in pairs)
 
     cls = "card candidate" if t["lane"] else "card"
@@ -249,21 +262,21 @@ CSS = """
            display: flex; align-items: center; gap: 0.5rem; }
   .alert .icon { font-weight: 700; }
   .alerts { display: flex; flex-direction: column; gap: 0.35rem; padding: 0 1.25rem 1rem; }
-  .alert.ok   { color: var(--ok);   background: color-mix(in srgb, var(--ok) 13%, transparent);
+  .alert.ok   { color: var(--ok-t);   background: color-mix(in srgb, var(--ok) 13%, transparent);
                 border: 1px solid color-mix(in srgb, var(--ok) 38%, transparent); }
-  .alert.err  { color: var(--err);  background: color-mix(in srgb, var(--err) 11%, transparent);
+  .alert.err  { color: var(--err-t);  background: color-mix(in srgb, var(--err) 11%, transparent);
                 border: 1px solid color-mix(in srgb, var(--err) 38%, transparent); }
-  .alert.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 11%, transparent);
+  .alert.warn { color: var(--warn-t); background: color-mix(in srgb, var(--warn) 11%, transparent);
                 border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); }
-  .alert.info { color: var(--info); background: color-mix(in srgb, var(--info) 7%, transparent);
+  .alert.info { color: var(--info-t); background: color-mix(in srgb, var(--info) 7%, transparent);
                 border: 1px solid color-mix(in srgb, var(--info) 28%, transparent); }
-  body.dark .alert.ok   { color: var(--dd-ok);   background: color-mix(in srgb, var(--dd-ok) 15%, transparent);
+  body.dark .alert.ok   { color: var(--dd-ok-t);   background: color-mix(in srgb, var(--dd-ok) 15%, transparent);
                           border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent); }
-  body.dark .alert.err  { color: var(--dd-err);  background: color-mix(in srgb, var(--dd-err) 13%, transparent);
+  body.dark .alert.err  { color: var(--dd-err-t);  background: color-mix(in srgb, var(--dd-err) 13%, transparent);
                           border-color: color-mix(in srgb, var(--dd-err) 45%, transparent); }
-  body.dark .alert.warn { color: var(--dd-warn); background: color-mix(in srgb, var(--dd-warn) 13%, transparent);
+  body.dark .alert.warn { color: var(--dd-warn-t); background: color-mix(in srgb, var(--dd-warn) 13%, transparent);
                           border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent); }
-  body.dark .alert.info { color: var(--dd-info); background: color-mix(in srgb, var(--dd-info) 8%, transparent);
+  body.dark .alert.info { color: var(--dd-info-t); background: color-mix(in srgb, var(--dd-info) 8%, transparent);
                           border-color: color-mix(in srgb, var(--dd-info) 30%, transparent); }
 
   .card-foot { margin-top: auto; padding: 0.75rem 1.25rem; font-family: var(--font-mono);

@@ -1,7 +1,7 @@
 {
   "schema": "tungsten-skylark/themes@1",
-  "pack_version": "0.7.2",
-  "pack_commit": "13f815e",
+  "pack_version": "0.7.3",
+  "pack_commit": "f32b4d2",
   "source_of_truth": "themes/tokens.json",
   "note": "Generated \u2014 do not hand-edit. Semantic roles derived from the ratified meadow/rose/ember anchors and AA-blended per mode. label_ink is the label colour for text ON an accent fill; accent_text is the AA-safe colour for accent-coloured TEXT.",
   "themes": [
@@ -23,7 +23,34 @@
             "error": "#C04353",
             "warn": "#BF4826",
             "accent_text": "#9A5300",
-            "label_ink_safe": "#232529"
+            "label_ink_safe": "#232529",
+            "info": "#3C3F44"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#497B2C",
+              "warn": "#BF4826",
+              "error": "#C04353",
+              "info": "#3C3F44"
+            },
+            "chip_text": {
+              "ok": "#437129",
+              "warn": "#AE4123",
+              "error": "#AF3D4C",
+              "info": "#3C3F44"
+            },
+            "label_on_fill": {
+              "ok": "#F5F2EC",
+              "warn": "#F5F2EC",
+              "error": "#F5F2EC",
+              "info": "#F5F2EC"
+            },
+            "chip_tint": {
+              "ok": "#E2E5D7",
+              "warn": "#EFDFD6",
+              "error": "#EFDFDB",
+              "info": "#E1DEDA"
+            }
           },
           "contrast": {
             "text_on_bg": 9.46,
@@ -31,9 +58,28 @@
             "label_ink_on_accent": 7.75,
             "label_ink_safe_on_accent": 7.75,
             "accent_text_on_bg": 5.2,
-            "ok_on_bg": 4.53,
-            "warn_on_bg": 4.51,
-            "error_on_bg": 4.51
+            "semantic": {
+              "ok": {
+                "on_bg": 4.53,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.53
+              },
+              "warn": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.51
+              },
+              "error": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.51
+              },
+              "info": {
+                "on_bg": 9.46,
+                "chip_text_on_tint": 7.88,
+                "label_on_fill": 9.46
+              }
+            }
           }
         },
         "dark": {
@@ -48,7 +94,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#FFB24D",
-            "label_ink_safe": "#232529"
+            "label_ink_safe": "#232529",
+            "info": "#F5F2EC"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#F5F2EC"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#EA7080",
+              "info": "#F5F2EC"
+            },
+            "label_on_fill": {
+              "ok": "#232529",
+              "warn": "#232529",
+              "error": "#232529",
+              "info": "#232529"
+            },
+            "chip_tint": {
+              "ok": "#2C362D",
+              "warn": "#3B2E2D",
+              "error": "#392C32",
+              "info": "#3A3C3E"
+            }
           },
           "contrast": {
             "text_on_bg": 13.74,
@@ -56,9 +129,28 @@
             "label_ink_on_accent": 8.57,
             "label_ink_safe_on_accent": 8.57,
             "accent_text_on_bg": 8.57,
-            "ok_on_bg": 6.76,
-            "warn_on_bg": 5.95,
-            "error_on_bg": 4.79
+            "semantic": {
+              "ok": {
+                "on_bg": 6.76,
+                "chip_text_on_tint": 5.53,
+                "label_on_fill": 6.76
+              },
+              "warn": {
+                "on_bg": 5.95,
+                "chip_text_on_tint": 5.04,
+                "label_on_fill": 5.95
+              },
+              "error": {
+                "on_bg": 4.79,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.79
+              },
+              "info": {
+                "on_bg": 13.74,
+                "chip_text_on_tint": 9.91,
+                "label_on_fill": 13.74
+              }
+            }
           }
         }
       }
@@ -81,7 +173,34 @@
             "error": "#C14353",
             "warn": "#C04826",
             "accent_text": "#C04826",
-            "label_ink_safe": "#1E1E1D"
+            "label_ink_safe": "#1E1E1D",
+            "info": "#3A332F"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#497B2C",
+              "warn": "#C04826",
+              "error": "#C14353",
+              "info": "#3A332F"
+            },
+            "chip_text": {
+              "ok": "#437129",
+              "warn": "#AF4123",
+              "error": "#B03D4C",
+              "info": "#3A332F"
+            },
+            "label_on_fill": {
+              "ok": "#F7F2ED",
+              "warn": "#F7F2ED",
+              "error": "#F7F2ED",
+              "info": "#F7F2ED"
+            },
+            "chip_tint": {
+              "ok": "#E4E5D8",
+              "warn": "#F1DFD7",
+              "error": "#F1DFDC",
+              "info": "#E2DDD8"
+            }
           },
           "contrast": {
             "text_on_bg": 11.14,
@@ -89,9 +208,28 @@
             "label_ink_on_accent": 3.71,
             "label_ink_safe_on_accent": 4.5,
             "accent_text_on_bg": 4.5,
-            "ok_on_bg": 4.55,
-            "warn_on_bg": 4.5,
-            "error_on_bg": 4.5
+            "semantic": {
+              "ok": {
+                "on_bg": 4.55,
+                "chip_text_on_tint": 4.54,
+                "label_on_fill": 4.55
+              },
+              "warn": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.5
+              },
+              "error": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.5
+              },
+              "info": {
+                "on_bg": 11.14,
+                "chip_text_on_tint": 9.19,
+                "label_on_fill": 11.14
+              }
+            }
           }
         },
         "dark": {
@@ -106,7 +244,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#FF7A4E",
-            "label_ink_safe": "#211C19"
+            "label_ink_safe": "#211C19",
+            "info": "#F6EFE8"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#F6EFE8"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#F6EFE8"
+            },
+            "label_on_fill": {
+              "ok": "#211C19",
+              "warn": "#211C19",
+              "error": "#211C19",
+              "info": "#211C19"
+            },
+            "chip_tint": {
+              "ok": "#2A2E1F",
+              "warn": "#39261F",
+              "error": "#372423",
+              "info": "#383330"
+            }
           },
           "contrast": {
             "text_on_bg": 14.81,
@@ -114,9 +279,28 @@
             "label_ink_on_accent": 6.54,
             "label_ink_safe_on_accent": 6.54,
             "accent_text_on_bg": 6.54,
-            "ok_on_bg": 7.43,
-            "warn_on_bg": 6.54,
-            "error_on_bg": 5.27
+            "semantic": {
+              "ok": {
+                "on_bg": 7.43,
+                "chip_text_on_tint": 6.13,
+                "label_on_fill": 7.43
+              },
+              "warn": {
+                "on_bg": 6.54,
+                "chip_text_on_tint": 5.54,
+                "label_on_fill": 6.54
+              },
+              "error": {
+                "on_bg": 5.27,
+                "chip_text_on_tint": 4.56,
+                "label_on_fill": 5.27
+              },
+              "info": {
+                "on_bg": 14.81,
+                "chip_text_on_tint": 10.94,
+                "label_on_fill": 14.81
+              }
+            }
           }
         }
       }
@@ -139,7 +323,34 @@
             "error": "#BF4252",
             "warn": "#BE4725",
             "accent_text": "#B15136",
-            "label_ink_safe": "#2D2D2E"
+            "label_ink_safe": "#2D2D2E",
+            "info": "#2D3340"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#487A2C",
+              "warn": "#BE4725",
+              "error": "#BF4252",
+              "info": "#2D3340"
+            },
+            "chip_text": {
+              "ok": "#427029",
+              "warn": "#AD4022",
+              "error": "#AE3C4B",
+              "info": "#2D3340"
+            },
+            "label_on_fill": {
+              "ok": "#EDF1F6",
+              "warn": "#EDF1F6",
+              "error": "#EDF1F6",
+              "info": "#EDF1F6"
+            },
+            "chip_tint": {
+              "ok": "#DBE4E0",
+              "warn": "#E8DEDF",
+              "error": "#E8DEE4",
+              "info": "#D8DCE2"
+            }
           },
           "contrast": {
             "text_on_bg": 11.16,
@@ -147,9 +358,28 @@
             "label_ink_on_accent": 3.05,
             "label_ink_safe_on_accent": 4.5,
             "accent_text_on_bg": 4.52,
-            "ok_on_bg": 4.52,
-            "warn_on_bg": 4.5,
-            "error_on_bg": 4.5
+            "semantic": {
+              "ok": {
+                "on_bg": 4.52,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.52
+              },
+              "warn": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.5
+              },
+              "error": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.5
+              },
+              "info": {
+                "on_bg": 11.16,
+                "chip_text_on_tint": 9.19,
+                "label_on_fill": 11.16
+              }
+            }
           }
         },
         "dark": {
@@ -164,7 +394,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#FF8F68",
-            "label_ink_safe": "#1C222C"
+            "label_ink_safe": "#1C222C",
+            "info": "#EDF1F7"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#EDF1F7"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E9697A",
+              "info": "#EDF1F7"
+            },
+            "label_on_fill": {
+              "ok": "#1C222C",
+              "warn": "#1C222C",
+              "error": "#1C222C",
+              "info": "#1C222C"
+            },
+            "chip_tint": {
+              "ok": "#263330",
+              "warn": "#352C30",
+              "error": "#322934",
+              "info": "#333942"
+            }
           },
           "contrast": {
             "text_on_bg": 14.09,
@@ -172,9 +429,28 @@
             "label_ink_on_accent": 7.14,
             "label_ink_safe_on_accent": 7.14,
             "accent_text_on_bg": 7.14,
-            "ok_on_bg": 7.04,
-            "warn_on_bg": 6.2,
-            "error_on_bg": 4.99
+            "semantic": {
+              "ok": {
+                "on_bg": 7.04,
+                "chip_text_on_tint": 5.79,
+                "label_on_fill": 7.04
+              },
+              "warn": {
+                "on_bg": 6.2,
+                "chip_text_on_tint": 5.24,
+                "label_on_fill": 6.2
+              },
+              "error": {
+                "on_bg": 4.99,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.99
+              },
+              "info": {
+                "on_bg": 14.09,
+                "chip_text_on_tint": 10.27,
+                "label_on_fill": 14.09
+              }
+            }
           }
         }
       }
@@ -197,7 +473,34 @@
             "error": "#C04353",
             "warn": "#BF4826",
             "accent_text": "#3474A4",
-            "label_ink_safe": "#212222"
+            "label_ink_safe": "#212222",
+            "info": "#2A3138"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#497B2C",
+              "warn": "#BF4826",
+              "error": "#C04353",
+              "info": "#2A3138"
+            },
+            "chip_text": {
+              "ok": "#437129",
+              "warn": "#AE4223",
+              "error": "#B03D4C",
+              "info": "#2A3138"
+            },
+            "label_on_fill": {
+              "ok": "#EFF3F6",
+              "warn": "#EFF3F6",
+              "error": "#EFF3F6",
+              "info": "#EFF3F6"
+            },
+            "chip_tint": {
+              "ok": "#DDE6E0",
+              "warn": "#EAE0DF",
+              "error": "#EAE0E4",
+              "info": "#D9DEE1"
+            }
           },
           "contrast": {
             "text_on_bg": 11.8,
@@ -205,9 +508,28 @@
             "label_ink_on_accent": 3.54,
             "label_ink_safe_on_accent": 4.5,
             "accent_text_on_bg": 4.5,
-            "ok_on_bg": 4.53,
-            "warn_on_bg": 4.51,
-            "error_on_bg": 4.51
+            "semantic": {
+              "ok": {
+                "on_bg": 4.53,
+                "chip_text_on_tint": 4.53,
+                "label_on_fill": 4.53
+              },
+              "warn": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.51
+              },
+              "error": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.51
+              },
+              "info": {
+                "on_bg": 11.8,
+                "chip_text_on_tint": 9.71,
+                "label_on_fill": 11.8
+              }
+            }
           }
         },
         "dark": {
@@ -222,7 +544,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#5AA5DE",
-            "label_ink_safe": "#1B2127"
+            "label_ink_safe": "#1B2127",
+            "info": "#E8EEF3"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#E8EEF3"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86879",
+              "info": "#E8EEF3"
+            },
+            "label_on_fill": {
+              "ok": "#1B2127",
+              "warn": "#1B2127",
+              "error": "#1B2127",
+              "info": "#1B2127"
+            },
+            "chip_tint": {
+              "ok": "#25322C",
+              "warn": "#342B2B",
+              "error": "#322830",
+              "info": "#32383D"
+            }
           },
           "contrast": {
             "text_on_bg": 13.88,
@@ -230,9 +579,28 @@
             "label_ink_on_accent": 2.67,
             "label_ink_safe_on_accent": 6.09,
             "accent_text_on_bg": 6.09,
-            "ok_on_bg": 7.15,
-            "warn_on_bg": 6.3,
-            "error_on_bg": 5.07
+            "semantic": {
+              "ok": {
+                "on_bg": 7.15,
+                "chip_text_on_tint": 5.89,
+                "label_on_fill": 7.15
+              },
+              "warn": {
+                "on_bg": 6.3,
+                "chip_text_on_tint": 5.34,
+                "label_on_fill": 6.3
+              },
+              "error": {
+                "on_bg": 5.07,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 5.07
+              },
+              "info": {
+                "on_bg": 13.88,
+                "chip_text_on_tint": 10.15,
+                "label_on_fill": 13.88
+              }
+            }
           }
         }
       }
@@ -255,7 +623,34 @@
             "error": "#BF4353",
             "warn": "#BE4826",
             "accent_text": "#187A7D",
-            "label_ink_safe": "#FFFFFF"
+            "label_ink_safe": "#FFFFFF",
+            "info": "#293534"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#497B2C",
+              "warn": "#BE4826",
+              "error": "#BF4353",
+              "info": "#293534"
+            },
+            "chip_text": {
+              "ok": "#437129",
+              "warn": "#AD4123",
+              "error": "#AE3D4C",
+              "info": "#293534"
+            },
+            "label_on_fill": {
+              "ok": "#ECF3F3",
+              "warn": "#ECF3F3",
+              "error": "#ECF3F3",
+              "info": "#ECF3F3"
+            },
+            "chip_tint": {
+              "ok": "#DAE6DD",
+              "warn": "#E7E0DC",
+              "error": "#E7E0E1",
+              "info": "#D7DEDE"
+            }
           },
           "contrast": {
             "text_on_bg": 11.3,
@@ -263,9 +658,28 @@
             "label_ink_on_accent": 4.9,
             "label_ink_safe_on_accent": 4.9,
             "accent_text_on_bg": 4.54,
-            "ok_on_bg": 4.5,
-            "warn_on_bg": 4.51,
-            "error_on_bg": 4.51
+            "semantic": {
+              "ok": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.5
+              },
+              "warn": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.51
+              },
+              "error": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.51
+              },
+              "info": {
+                "on_bg": 11.3,
+                "chip_text_on_tint": 9.31,
+                "label_on_fill": 11.3
+              }
+            }
           }
         },
         "dark": {
@@ -280,7 +694,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#33A3A5",
-            "label_ink_safe": "#1A2323"
+            "label_ink_safe": "#1A2323",
+            "info": "#E9F1F0"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#E9F1F0"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E9697A",
+              "info": "#E9F1F0"
+            },
+            "label_on_fill": {
+              "ok": "#1A2323",
+              "warn": "#1A2323",
+              "error": "#1A2323",
+              "info": "#1A2323"
+            },
+            "chip_tint": {
+              "ok": "#243428",
+              "warn": "#332D28",
+              "error": "#312A2C",
+              "info": "#313A3A"
+            }
           },
           "contrast": {
             "text_on_bg": 13.99,
@@ -288,9 +729,28 @@
             "label_ink_on_accent": 3.03,
             "label_ink_safe_on_accent": 5.29,
             "accent_text_on_bg": 5.29,
-            "ok_on_bg": 7.07,
-            "warn_on_bg": 6.22,
-            "error_on_bg": 5.01
+            "semantic": {
+              "ok": {
+                "on_bg": 7.07,
+                "chip_text_on_tint": 5.8,
+                "label_on_fill": 7.07
+              },
+              "warn": {
+                "on_bg": 6.22,
+                "chip_text_on_tint": 5.27,
+                "label_on_fill": 6.22
+              },
+              "error": {
+                "on_bg": 5.01,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 5.01
+              },
+              "info": {
+                "on_bg": 13.99,
+                "chip_text_on_tint": 10.19,
+                "label_on_fill": 13.99
+              }
+            }
           }
         }
       }
@@ -313,7 +773,34 @@
             "error": "#C14353",
             "warn": "#C04826",
             "accent_text": "#497C2C",
-            "label_ink_safe": "#262625"
+            "label_ink_safe": "#262625",
+            "info": "#32372D"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#497C2C",
+              "warn": "#C04826",
+              "error": "#C14353",
+              "info": "#32372D"
+            },
+            "chip_text": {
+              "ok": "#437229",
+              "warn": "#AF4223",
+              "error": "#B03D4C",
+              "info": "#32372D"
+            },
+            "label_on_fill": {
+              "ok": "#F1F4EC",
+              "warn": "#F1F4EC",
+              "error": "#F1F4EC",
+              "info": "#F1F4EC"
+            },
+            "chip_tint": {
+              "ok": "#DFE7D7",
+              "warn": "#ECE1D6",
+              "error": "#ECE1DB",
+              "info": "#DCDFD7"
+            }
           },
           "contrast": {
             "text_on_bg": 10.98,
@@ -321,9 +808,28 @@
             "label_ink_on_accent": 3.35,
             "label_ink_safe_on_accent": 4.52,
             "accent_text_on_bg": 4.5,
-            "ok_on_bg": 4.5,
-            "warn_on_bg": 4.5,
-            "error_on_bg": 4.5
+            "semantic": {
+              "ok": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.5
+              },
+              "warn": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.5
+              },
+              "error": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.5
+              },
+              "info": {
+                "on_bg": 10.98,
+                "chip_text_on_tint": 9.06,
+                "label_on_fill": 10.98
+              }
+            }
           }
         },
         "dark": {
@@ -338,7 +844,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#76BE51",
-            "label_ink_safe": "#1F231C"
+            "label_ink_safe": "#1F231C",
+            "info": "#EFF3E7"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#EFF3E7"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E96A7B",
+              "info": "#EFF3E7"
+            },
+            "label_on_fill": {
+              "ok": "#1F231C",
+              "warn": "#1F231C",
+              "error": "#1F231C",
+              "info": "#1F231C"
+            },
+            "chip_tint": {
+              "ok": "#293422",
+              "warn": "#382D22",
+              "error": "#352A26",
+              "info": "#363A32"
+            }
           },
           "contrast": {
             "text_on_bg": 14.17,
@@ -346,9 +879,28 @@
             "label_ink_on_accent": 2.27,
             "label_ink_safe_on_accent": 7.04,
             "accent_text_on_bg": 7.04,
-            "ok_on_bg": 7.04,
-            "warn_on_bg": 6.19,
-            "error_on_bg": 4.99
+            "semantic": {
+              "ok": {
+                "on_bg": 7.04,
+                "chip_text_on_tint": 5.75,
+                "label_on_fill": 7.04
+              },
+              "warn": {
+                "on_bg": 6.19,
+                "chip_text_on_tint": 5.2,
+                "label_on_fill": 6.19
+              },
+              "error": {
+                "on_bg": 4.99,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.99
+              },
+              "info": {
+                "on_bg": 14.17,
+                "chip_text_on_tint": 10.31,
+                "label_on_fill": 14.17
+              }
+            }
           }
         }
       }
@@ -371,7 +923,34 @@
             "error": "#BE4252",
             "warn": "#BD4725",
             "accent_text": "#8853C4",
-            "label_ink_safe": "#FFFFFF"
+            "label_ink_safe": "#FFFFFF",
+            "info": "#343040"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#48792C",
+              "warn": "#BD4725",
+              "error": "#BE4252",
+              "info": "#343040"
+            },
+            "chip_text": {
+              "ok": "#426F29",
+              "warn": "#AC4122",
+              "error": "#AD3C4B",
+              "info": "#343040"
+            },
+            "label_on_fill": {
+              "ok": "#F1EFF5",
+              "warn": "#F1EFF5",
+              "error": "#F1EFF5",
+              "info": "#F1EFF5"
+            },
+            "chip_tint": {
+              "ok": "#DEE2DF",
+              "warn": "#EBDDDE",
+              "error": "#EBDCE3",
+              "info": "#DCDAE1"
+            }
           },
           "contrast": {
             "text_on_bg": 11.2,
@@ -379,9 +958,28 @@
             "label_ink_on_accent": 4.98,
             "label_ink_safe_on_accent": 4.98,
             "accent_text_on_bg": 4.51,
-            "ok_on_bg": 4.55,
-            "warn_on_bg": 4.5,
-            "error_on_bg": 4.5
+            "semantic": {
+              "ok": {
+                "on_bg": 4.55,
+                "chip_text_on_tint": 4.54,
+                "label_on_fill": 4.55
+              },
+              "warn": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.5
+              },
+              "error": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.5
+              },
+              "info": {
+                "on_bg": 11.2,
+                "chip_text_on_tint": 9.23,
+                "label_on_fill": 11.2
+              }
+            }
           }
         },
         "dark": {
@@ -396,7 +994,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#9E6FD9",
-            "label_ink_safe": "#1D1A23"
+            "label_ink_safe": "#1D1A23",
+            "info": "#EFEBF5"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#EFEBF5"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86677",
+              "info": "#EFEBF5"
+            },
+            "label_on_fill": {
+              "ok": "#201D27",
+              "warn": "#201D27",
+              "error": "#201D27",
+              "info": "#201D27"
+            },
+            "chip_tint": {
+              "ok": "#292F2C",
+              "warn": "#39272B",
+              "error": "#362530",
+              "info": "#37343E"
+            }
           },
           "contrast": {
             "text_on_bg": 14.11,
@@ -404,9 +1029,28 @@
             "label_ink_on_accent": 3.81,
             "label_ink_safe_on_accent": 4.5,
             "accent_text_on_bg": 4.52,
-            "ok_on_bg": 7.31,
-            "warn_on_bg": 6.43,
-            "error_on_bg": 5.18
+            "semantic": {
+              "ok": {
+                "on_bg": 7.31,
+                "chip_text_on_tint": 6.02,
+                "label_on_fill": 7.31
+              },
+              "warn": {
+                "on_bg": 6.43,
+                "chip_text_on_tint": 5.43,
+                "label_on_fill": 6.43
+              },
+              "error": {
+                "on_bg": 5.18,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 5.18
+              },
+              "info": {
+                "on_bg": 14.11,
+                "chip_text_on_tint": 10.37,
+                "label_on_fill": 14.11
+              }
+            }
           }
         }
       }
@@ -429,7 +1073,34 @@
             "error": "#BF4353",
             "warn": "#BE4826",
             "accent_text": "#BF4353",
-            "label_ink_safe": "#FFFFFF"
+            "label_ink_safe": "#FFFFFF",
+            "info": "#3C3130"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#487A2C",
+              "warn": "#BE4826",
+              "error": "#BF4353",
+              "info": "#3C3130"
+            },
+            "chip_text": {
+              "ok": "#427029",
+              "warn": "#AD4223",
+              "error": "#AE3D4C",
+              "info": "#3C3130"
+            },
+            "label_on_fill": {
+              "ok": "#F6F0EF",
+              "warn": "#F6F0EF",
+              "error": "#F6F0EF",
+              "info": "#F6F0EF"
+            },
+            "chip_tint": {
+              "ok": "#E3E3DA",
+              "warn": "#F0DED9",
+              "error": "#F0DDDE",
+              "info": "#E2DBDA"
+            }
           },
           "contrast": {
             "text_on_bg": 11.13,
@@ -437,9 +1108,28 @@
             "label_ink_on_accent": 4.56,
             "label_ink_safe_on_accent": 4.56,
             "accent_text_on_bg": 4.5,
-            "ok_on_bg": 4.55,
-            "warn_on_bg": 4.5,
-            "error_on_bg": 4.5
+            "semantic": {
+              "ok": {
+                "on_bg": 4.55,
+                "chip_text_on_tint": 4.54,
+                "label_on_fill": 4.55
+              },
+              "warn": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.5
+              },
+              "error": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 4.5
+              },
+              "info": {
+                "on_bg": 11.13,
+                "chip_text_on_tint": 9.19,
+                "label_on_fill": 11.13
+              }
+            }
           }
         },
         "dark": {
@@ -454,7 +1144,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#E86577",
-            "label_ink_safe": "#231E1E"
+            "label_ink_safe": "#231E1E",
+            "info": "#F6F0EF"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#F6F0EF"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86879",
+              "info": "#F6F0EF"
+            },
+            "label_on_fill": {
+              "ok": "#231E1E",
+              "warn": "#231E1E",
+              "error": "#231E1E",
+              "info": "#231E1E"
+            },
+            "chip_tint": {
+              "ok": "#2C3024",
+              "warn": "#3B2823",
+              "error": "#392628",
+              "info": "#3A3535"
+            }
           },
           "contrast": {
             "text_on_bg": 14.6,
@@ -462,9 +1179,28 @@
             "label_ink_on_accent": 3.2,
             "label_ink_safe_on_accent": 5.14,
             "accent_text_on_bg": 5.14,
-            "ok_on_bg": 7.25,
-            "warn_on_bg": 6.38,
-            "error_on_bg": 5.14
+            "semantic": {
+              "ok": {
+                "on_bg": 7.25,
+                "chip_text_on_tint": 5.95,
+                "label_on_fill": 7.25
+              },
+              "warn": {
+                "on_bg": 6.38,
+                "chip_text_on_tint": 5.38,
+                "label_on_fill": 6.38
+              },
+              "error": {
+                "on_bg": 5.14,
+                "chip_text_on_tint": 4.51,
+                "label_on_fill": 5.14
+              },
+              "info": {
+                "on_bg": 14.6,
+                "chip_text_on_tint": 10.7,
+                "label_on_fill": 14.6
+              }
+            }
           }
         }
       }
@@ -487,7 +1223,34 @@
             "error": "#C24354",
             "warn": "#C04926",
             "accent_text": "#6B6E75",
-            "label_ink_safe": "#FFFFFF"
+            "label_ink_safe": "#FFFFFF",
+            "info": "#2F2F2E"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#497C2D",
+              "warn": "#C04926",
+              "error": "#C24354",
+              "info": "#2F2F2E"
+            },
+            "chip_text": {
+              "ok": "#43722A",
+              "warn": "#AF4323",
+              "error": "#B23D4D",
+              "info": "#2F2F2E"
+            },
+            "label_on_fill": {
+              "ok": "#F4F4F3",
+              "warn": "#F4F4F3",
+              "error": "#F4F4F3",
+              "info": "#F4F4F3"
+            },
+            "chip_tint": {
+              "ok": "#E1E7DD",
+              "warn": "#EEE1DC",
+              "error": "#EEE1E2",
+              "info": "#DEDEDD"
+            }
           },
           "contrast": {
             "text_on_bg": 12.18,
@@ -495,9 +1258,28 @@
             "label_ink_on_accent": 5.11,
             "label_ink_safe_on_accent": 5.11,
             "accent_text_on_bg": 4.64,
-            "ok_on_bg": 4.54,
-            "warn_on_bg": 4.52,
-            "error_on_bg": 4.52
+            "semantic": {
+              "ok": {
+                "on_bg": 4.54,
+                "chip_text_on_tint": 4.53,
+                "label_on_fill": 4.54
+              },
+              "warn": {
+                "on_bg": 4.52,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.52
+              },
+              "error": {
+                "on_bg": 4.52,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.52
+              },
+              "info": {
+                "on_bg": 12.18,
+                "chip_text_on_tint": 9.95,
+                "label_on_fill": 12.18
+              }
+            }
           }
         },
         "dark": {
@@ -512,7 +1294,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#B5B8BE",
-            "label_ink_safe": "#2F2F2E"
+            "label_ink_safe": "#2F2F2E",
+            "info": "#ECECEC"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#ECECEC"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#ECECEC"
+            },
+            "label_on_fill": {
+              "ok": "#1D1E20",
+              "warn": "#1D1E20",
+              "error": "#1D1E20",
+              "info": "#1D1E20"
+            },
+            "chip_tint": {
+              "ok": "#273025",
+              "warn": "#362825",
+              "error": "#33262A",
+              "info": "#343536"
+            }
           },
           "contrast": {
             "text_on_bg": 14.12,
@@ -520,9 +1329,28 @@
             "label_ink_on_accent": 6.74,
             "label_ink_safe_on_accent": 6.74,
             "accent_text_on_bg": 8.39,
-            "ok_on_bg": 7.35,
-            "warn_on_bg": 6.47,
-            "error_on_bg": 5.21
+            "semantic": {
+              "ok": {
+                "on_bg": 7.35,
+                "chip_text_on_tint": 6.03,
+                "label_on_fill": 7.35
+              },
+              "warn": {
+                "on_bg": 6.47,
+                "chip_text_on_tint": 5.48,
+                "label_on_fill": 6.47
+              },
+              "error": {
+                "on_bg": 5.21,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 5.21
+              },
+              "info": {
+                "on_bg": 14.12,
+                "chip_text_on_tint": 10.4,
+                "label_on_fill": 14.12
+              }
+            }
           }
         }
       }
@@ -545,7 +1373,34 @@
             "error": "#C04353",
             "warn": "#BF4826",
             "accent_text": "#0E6B2E",
-            "label_ink_safe": "#FFFFFF"
+            "label_ink_safe": "#FFFFFF",
+            "info": "#1B2A1E"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#497B2C",
+              "warn": "#BF4826",
+              "error": "#C04353",
+              "info": "#1B2A1E"
+            },
+            "chip_text": {
+              "ok": "#437129",
+              "warn": "#AE4223",
+              "error": "#B03D4C",
+              "info": "#1B2A1E"
+            },
+            "label_on_fill": {
+              "ok": "#EEF4EE",
+              "warn": "#EEF4EE",
+              "error": "#EEF4EE",
+              "info": "#EEF4EE"
+            },
+            "chip_tint": {
+              "ok": "#DCE7D9",
+              "warn": "#E9E1D8",
+              "error": "#E9E1DD",
+              "info": "#D7DED7"
+            }
           },
           "contrast": {
             "text_on_bg": 13.47,
@@ -553,9 +1408,28 @@
             "label_ink_on_accent": 6.64,
             "label_ink_safe_on_accent": 6.64,
             "accent_text_on_bg": 5.95,
-            "ok_on_bg": 4.53,
-            "warn_on_bg": 4.51,
-            "error_on_bg": 4.51
+            "semantic": {
+              "ok": {
+                "on_bg": 4.53,
+                "chip_text_on_tint": 4.54,
+                "label_on_fill": 4.53
+              },
+              "warn": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.51
+              },
+              "error": {
+                "on_bg": 4.51,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.51
+              },
+              "info": {
+                "on_bg": 13.47,
+                "chip_text_on_tint": 10.97,
+                "label_on_fill": 13.47
+              }
+            }
           }
         },
         "dark": {
@@ -570,7 +1444,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#00FF41",
-            "label_ink_safe": "#04120A"
+            "label_ink_safe": "#04120A",
+            "info": "#CFF5D3"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#CFF5D3"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#CFF5D3"
+            },
+            "label_on_fill": {
+              "ok": "#060D08",
+              "warn": "#060D08",
+              "error": "#060D08",
+              "info": "#060D08"
+            },
+            "chip_tint": {
+              "ok": "#122010",
+              "warn": "#211910",
+              "error": "#1F1714",
+              "info": "#1C271E"
+            }
           },
           "contrast": {
             "text_on_bg": 16.52,
@@ -578,9 +1479,28 @@
             "label_ink_on_accent": 14.03,
             "label_ink_safe_on_accent": 14.03,
             "accent_text_on_bg": 14.39,
-            "ok_on_bg": 8.66,
-            "warn_on_bg": 7.62,
-            "error_on_bg": 6.14
+            "semantic": {
+              "ok": {
+                "on_bg": 8.66,
+                "chip_text_on_tint": 7.46,
+                "label_on_fill": 8.66
+              },
+              "warn": {
+                "on_bg": 7.62,
+                "chip_text_on_tint": 6.73,
+                "label_on_fill": 7.62
+              },
+              "error": {
+                "on_bg": 6.14,
+                "chip_text_on_tint": 5.51,
+                "label_on_fill": 6.14
+              },
+              "info": {
+                "on_bg": 16.52,
+                "chip_text_on_tint": 13.0,
+                "label_on_fill": 16.52
+              }
+            }
           }
         }
       }
@@ -603,7 +1523,34 @@
             "error": "#B53F4E",
             "warn": "#B44423",
             "accent_text": "#A0521C",
-            "label_ink_safe": "#FAF3E3"
+            "label_ink_safe": "#FAF3E3",
+            "info": "#33261A"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#45742A",
+              "warn": "#B44423",
+              "error": "#B53F4E",
+              "info": "#33261A"
+            },
+            "chip_text": {
+              "ok": "#3F6A27",
+              "warn": "#A33E20",
+              "error": "#A53947",
+              "info": "#33261A"
+            },
+            "label_on_fill": {
+              "ok": "#F0E7D0",
+              "warn": "#F0E7D0",
+              "error": "#F0E7D0",
+              "info": "#F0E7D0"
+            },
+            "chip_tint": {
+              "ok": "#DDDABE",
+              "warn": "#E9D5BD",
+              "error": "#EAD5C2",
+              "info": "#DBD2BC"
+            }
           },
           "contrast": {
             "text_on_bg": 11.9,
@@ -611,9 +1558,28 @@
             "label_ink_on_accent": 5.11,
             "label_ink_safe_on_accent": 5.11,
             "accent_text_on_bg": 4.58,
-            "ok_on_bg": 4.5,
-            "warn_on_bg": 4.5,
-            "error_on_bg": 4.5
+            "semantic": {
+              "ok": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.5
+              },
+              "warn": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.5,
+                "label_on_fill": 4.5
+              },
+              "error": {
+                "on_bg": 4.5,
+                "chip_text_on_tint": 4.52,
+                "label_on_fill": 4.5
+              },
+              "info": {
+                "on_bg": 11.9,
+                "chip_text_on_tint": 9.74,
+                "label_on_fill": 11.9
+              }
+            }
           }
         },
         "dark": {
@@ -628,7 +1594,34 @@
             "error": "#E86577",
             "warn": "#FF7A4E",
             "accent_text": "#E08A3C",
-            "label_ink_safe": "#1A130D"
+            "label_ink_safe": "#1A130D",
+            "info": "#EFE2C8"
+          },
+          "semantic": {
+            "on_bg": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#EFE2C8"
+            },
+            "chip_text": {
+              "ok": "#76BE51",
+              "warn": "#FF7A4E",
+              "error": "#E86577",
+              "info": "#EFE2C8"
+            },
+            "label_on_fill": {
+              "ok": "#1A130D",
+              "warn": "#1A130D",
+              "error": "#1A130D",
+              "info": "#1A130D"
+            },
+            "chip_tint": {
+              "ok": "#242614",
+              "warn": "#331E14",
+              "error": "#311C19",
+              "info": "#312A22"
+            }
           },
           "contrast": {
             "text_on_bg": 14.33,
@@ -636,9 +1629,28 @@
             "label_ink_on_accent": 6.89,
             "label_ink_safe_on_accent": 6.89,
             "accent_text_on_bg": 6.89,
-            "ok_on_bg": 8.1,
-            "warn_on_bg": 7.13,
-            "error_on_bg": 5.74
+            "semantic": {
+              "ok": {
+                "on_bg": 8.1,
+                "chip_text_on_tint": 6.79,
+                "label_on_fill": 8.1
+              },
+              "warn": {
+                "on_bg": 7.13,
+                "chip_text_on_tint": 6.09,
+                "label_on_fill": 7.13
+              },
+              "error": {
+                "on_bg": 5.74,
+                "chip_text_on_tint": 5.0,
+                "label_on_fill": 5.74
+              },
+              "info": {
+                "on_bg": 14.33,
+                "chip_text_on_tint": 11.03,
+                "label_on_fill": 14.33
+              }
+            }
           }
         }
       }
