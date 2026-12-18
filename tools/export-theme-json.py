@@ -97,8 +97,8 @@ def label_on_fill(ink, accent, bg, floor=4.5):
 
 def safe_on(color, backing, floor=4.5):
     """Blend `color` toward the far end of the light scale until it clears AA
-    against `backing`. Used for text sitting on a tinted chip: the tint lifts
-    the backing toward the text colour, so the raw role loses contrast."""
+    against `backing` (text on a tinted chip needs this: the tint lifts the
+    backing toward the text colour)."""
     if ratio(color, backing) >= floor:
         return color
     toward = "#000000" if rel_lum(backing) > 0.5 else "#FFFFFF"
@@ -111,6 +111,20 @@ def safe_on(color, backing, floor=4.5):
         else:
             lo = mid
     return best if best is not None else color
+
+
+def blend_until(bg, fg, target):
+    """Smallest bg->fg blend that clears `target` contrast against bg.
+    For non-text graphics (WCAG 1.4.11 wants 3:1) and secondary text (4.5:1)."""
+    lo, hi, best = 0.0, 1.0, bg
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        cand = mix(bg, fg, mid)
+        if ratio(cand, bg) >= target:
+            best, hi = cand, mid
+        else:
+            lo = mid
+    return best
 
 
 def val(node):
@@ -178,8 +192,36 @@ def main() -> int:
                     "chip_text_on_tint": ratio(chip_text[role], tint),
                     "label_on_fill": ratio(fill_label[role], roles[role]),
                 }
+            # diagram roles: rails are meaningful graphics (WCAG 1.4.11 wants
+            # 3:1), so structure is the text colour blended only as far as it
+            # must be — NOT the 16% hairline (that measures 1.2-1.7:1 and is
+            # decorative only). Matched path uses accent_text, because raw
+            # accent is 1.77:1 on the cream canvas and would vanish.
+            structure = blend_until(bg, roles["text"], 3.0)
+            label_secondary = blend_until(bg, roles["text"], 4.5)
+            diagram = {
+                "structure": structure,
+                "structure_soft": mix(bg, roles["text"], 0.16),
+                "node_fill": roles["surface"],
+                "node_border": structure,
+                "label": roles["text"],
+                "label_secondary": label_secondary,
+                "match": roles["accent_text"],
+                "match_fill": roles["accent_soft"],
+                "focus": roles["accent_text"],
+                "spark": roles["accent_soft"],
+                "ratios": {
+                    "structure_on_bg": ratio(structure, bg),
+                    "structure_soft_on_bg": ratio(mix(bg, roles["text"], 0.16), bg),
+                    "label_on_bg": ratio(roles["text"], bg),
+                    "label_secondary_on_bg": ratio(label_secondary, bg),
+                    "match_on_bg": ratio(roles["accent_text"], bg),
+                    "node_fill_on_bg": ratio(roles["surface"], bg),
+                },
+            }
             entry["modes"][mode] = {
                 "roles": roles,
+                "diagram": diagram,
                 "semantic": {"on_bg": {r: roles[r] for r in ("ok", "warn", "error", "info")},
                              "chip_text": chip_text,
                              "label_on_fill": fill_label,
